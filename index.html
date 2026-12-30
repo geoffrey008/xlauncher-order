@@ -302,8 +302,33 @@
     .inp:focus, .txt:focus { border-color: var(--green); }
     .inp[readonly] { color: var(--green); font-weight: 700; background: #0d120c; border-color: rgba(68, 214, 44, .35); }
     .txt { min-height: 76px; resize: vertical; }
-    .fld-hint { font-size: 11.5px; color: #888; line-height: 1.4; }
+    .fld-hint { font-size: 11.5px; color: #888; line-height: 1.45; }
     .fld-hint b { color: #ddd; }
+    .sf-notice {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 700; color: var(--green);
+      background: rgba(68, 214, 44, .12); border: 1px solid rgba(68, 214, 44, .4);
+      padding: 2px 7px; border-radius: 3px; letter-spacing: .3px;
+    }
+    .sf-links-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;
+    }
+    .sf-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #141414; color: var(--green) !important; border: 1px solid rgba(68, 214, 44, .5);
+      border-radius: 3px; padding: 6px 11px; font-size: 12px; font-weight: 700;
+      text-decoration: none !important; transition: background .15s, border-color .15s;
+    }
+    .sf-btn:hover { background: rgba(68, 214, 44, .18); border-color: var(--green); }
+    .sf-btn.sec {
+      color: #ccc !important; border-color: #3a3a3a; font-weight: 600;
+    }
+    .sf-btn.sec:hover { color: var(--green) !important; border-color: var(--green); }
+    .sf-track-link {
+      color: var(--green); font-family: "JetBrains Mono", monospace; font-weight: 700;
+      text-decoration: underline; text-underline-offset: 2px;
+    }
+    .sf-track-link:hover { color: #6ef05a; }
 
     .agree-row {
       margin-top: 12px; display: flex; align-items: flex-start; gap: 9px;
@@ -509,7 +534,7 @@
 
   <!-- Razer-style Top Announcement Bar -->
   <div class="promo-bar">
-    XLauncher 預訂專頁（Draft）— 本體 / 套裝先付訂金 <b>HK$100</b>，單買支架直接全付 <b>HK$50</b> · 確認收訂後自動寄出確認電郵
+    XLauncher 預訂專頁（<b>只限順豐到付</b>）— 本體 / 套裝先付訂金 <b>HK$100</b>（尾數整好後 WhatsApp 通知付款），單買支架直接全付 <b>HK$50</b> · 確認收訂後自動寄出確認電郵
     <a href="javascript:void(0)" onclick="openLookupModal()">查詢訂單進度 &gt;</a>
   </div>
 
@@ -574,8 +599,8 @@
     <section class="pdp-right">
       <div class="callout-box">
         <div>
-          <strong>落訂流程（HKD）</strong>
-          <span>填妥以下資料提交訂單 → 經 WhatsApp 支付訂金（單買支架付全數）→ 賣家手動確認後自動寄送確認 Email。</span>
+          <strong>落訂與寄送流程（HKD · 只限順豐到付）</strong>
+          <span>填妥資料提交 → 經 WhatsApp 支付訂金（單買支架付全數）→ 賣家手動確認後自動寄確認 Email → <b>整好後會經 WhatsApp 通知付尾數並順豐到付寄出</b>。</span>
         </div>
         <span class="callout-pill" id="backendBadge">DRAFT</span>
       </div>
@@ -649,9 +674,17 @@
             </div>
 
             <div class="fld full">
-              <label class="fld-lbl" for="fAddress">收件地址<em>*</em></label>
+              <label class="fld-lbl" for="fAddress">
+                <span>收件地址<em>*</em></span>
+                <span class="sf-notice">只限順豐到付</span>
+              </label>
               <textarea class="txt" id="fAddress" required placeholder="請填寫完整收件地址；如順豐網點只需提供地址最後（）內代碼即可（例如：H852M01P）"></textarea>
-              <span class="fld-hint"><b>提示：</b>如使用順豐站／順豐智能櫃，只需提供地址最後 <b>（）</b> 內代碼即可。</span>
+              <span class="fld-hint"><b>寄送說明：</b><b>只限順豐到付</b>（運費於取件時由順豐收取，不設面交）。如使用順豐站／自助櫃，只需填寫地址最後 <b>（）</b> 內代碼即可。</span>
+              <div class="sf-links-row">
+                <a class="sf-btn" href="https://hk.sf-express.com/hk/tc/more/sf-store-address" target="_blank" rel="noopener">前往順豐網站搵順豐站地址 ↗</a>
+                <a class="sf-btn sec" href="https://hk.sf-express.com/hk/tc/more/sf-locker" target="_blank" rel="noopener">順豐自助櫃 ↗</a>
+                <a class="sf-btn sec" href="https://hk.sf-express.com/hk/tc/more/sf-service-partner-address" target="_blank" rel="noopener">順豐合作點 ↗</a>
+              </div>
             </div>
 
             <div class="fld full">
@@ -662,7 +695,7 @@
 
           <label class="agree-row">
             <input type="checkbox" id="fAgree">
-            <span>我確認以上資料正確，並明白提交後須透過 WhatsApp 向 <b>l.ctak</b> 支付 <b id="agreePayTxt">訂金 HK$100</b>；待賣家於系統手動確認收款後，訂單方正式成立（同時已了解安全轉速鎖及高轉使用風險）。</span>
+            <span>我確認以上資料正確，並明白<b>只限順豐到付</b>、提交後須透過 WhatsApp 向 <b>l.ctak</b> 支付 <b id="agreePayTxt">訂金 HK$100（尾數會喺整好之後經 WhatsApp 通知付款）</b>；待賣家於系統手動確認收款後，訂單方正式成立（同時已了解安全轉速鎖及高轉使用風險）。</span>
           </label>
 
           <div class="form-err" id="formErr"></div>
@@ -729,10 +762,14 @@
         <tr>
           <th>選購類型與價格</th>
           <td>
-            <b>本體</b>：HK$250（預訂先付訂金 HK$100，尾數 HK$150）<br>
+            <b>本體</b>：HK$250（預訂先付訂金 HK$100，尾數 HK$150 將於整好後 WhatsApp 通知付款）<br>
             <b>支架</b>：HK$50（單買直接全數付 HK$50）<br>
-            <b>本體 + 支架</b>：HK$300（預訂先付訂金 HK$100，尾數 HK$200）
+            <b>本體 + 支架</b>：HK$300（預訂先付訂金 HK$100，尾數 HK$200 將於整好後 WhatsApp 通知付款）
           </td>
+        </tr>
+        <tr>
+          <th>寄送方式</th>
+          <td><b>只限順豐到付</b>（運費於取件時由順豐收取，不設面交或其他寄送方式）</td>
         </tr>
         <tr>
           <th>核心硬體</th>
@@ -748,11 +785,18 @@
         </tr>
         <tr>
           <th>收件與順豐網點</th>
-          <td>下單時請填寫收件人姓名、電話及地址；<b>如使用順豐站或順豐智能櫃，只需提供地址最後（）內代碼即可</b>。</td>
+          <td>
+            下單時請填寫收件人姓名、電話及地址；<b>如使用順豐站、順豐自助櫃或合作點，只需提供地址最後（）內代碼即可</b>。<br>
+            <div class="sf-links-row" style="margin-top:8px">
+              <a class="sf-btn" href="https://hk.sf-express.com/hk/tc/more/sf-store-address" target="_blank" rel="noopener">順豐站地址查詢 ↗</a>
+              <a class="sf-btn sec" href="https://hk.sf-express.com/hk/tc/more/sf-locker" target="_blank" rel="noopener">順豐自助櫃查詢 ↗</a>
+              <a class="sf-btn sec" href="https://hk.sf-express.com/hk/tc/more/sf-service-partner-address" target="_blank" rel="noopener">順豐合作點查詢 ↗</a>
+            </div>
+          </td>
         </tr>
         <tr>
-          <th>落訂與確認流程</th>
-          <td>提交訂單後請按按鈕透過 WhatsApp (<a href="http://wa.me/85252480658" target="_blank" rel="noopener">wa.me/85252480658</a>) 聯絡並繳付訂金（本體／套裝 HK$100；單買支架 HK$50）。賣家於系統手動確認收款後，將自動發送「訂單已確認」電郵至你的電郵地址。</td>
+          <th>落訂、尾數與確認</th>
+          <td>提交訂單後請按按鈕透過 WhatsApp (<a href="http://wa.me/85252480658" target="_blank" rel="noopener">wa.me/85252480658</a>) 聯絡並繳付訂金（本體／套裝 HK$100；單買支架 HK$50）。賣家於系統手動確認收款後，將自動發送「訂單已確認」電郵至你的電郵地址。<b>尾數會喺整好之後經 WhatsApp 聯絡通知付款</b>，收妥尾數後即安排順豐到付寄出。</td>
         </tr>
       </tbody>
     </table>
@@ -1050,21 +1094,21 @@
 
       const isFull = p.type.fullPayOnly;
       document.getElementById('depositRuleHint').textContent = isFull
-        ? '單買支架直接全數付款（HK$50 / 件）'
-        : '本體／套裝每件先付訂金 HK$100，交收／出貨前付尾數';
+        ? '單買支架直接全數付款（HK$50 / 件）· 只限順豐到付'
+        : '每件先付訂金 HK$100 · 尾數整好後 WhatsApp 通知付款';
       document.getElementById('dueLabel').textContent = isFull ? '現付全數' : '現付訂金';
       document.getElementById('balWrap').style.display = isFull ? 'none' : 'block';
       document.getElementById('agreePayTxt').textContent = isFull
         ? `全數 ${fmtHKD(p.dueNow)}`
-        : `訂金 ${fmtHKD(p.dueNow)}`;
+        : `訂金 ${fmtHKD(p.dueNow)}（尾數 ${fmtHKD(p.balance)} 會喺整好之後經 WhatsApp 通知付款）`;
 
       // Sticky bottom bar
       document.getElementById('sbType').textContent = `${p.type.shortName} × ${p.qty}`;
       document.getElementById('sbDueLbl').textContent = isFull ? '全數' : '落訂';
       document.getElementById('sbDueVal').textContent = fmtHKD(p.dueNow);
       document.getElementById('sbTotalSub').textContent = isFull
-        ? `單買支架直接全付 · 總額 ${fmtHKD(p.total)}`
-        : `總額 ${fmtHKD(p.total)} · 尾數 ${fmtHKD(p.balance)}`;
+        ? `單買支架直接全付 · 只限順豐到付`
+        : `總額 ${fmtHKD(p.total)} · 尾數 ${fmtHKD(p.balance)} 整好後 WhatsApp 付 · 順豐到付`;
 
       const badge = document.getElementById('backendBadge');
       if (SITE_CONFIG.appsScriptUrl) {
@@ -1100,7 +1144,8 @@
         `總金額：${fmtHKD(payload.total)}`,
         isFull
           ? `即時應付（全數）：${fmtHKD(payload.dueNow)}`
-          : `落訂金額：${fmtHKD(payload.dueNow)}（尾數 ${fmtHKD(payload.balance)}）`,
+          : `落訂金額：${fmtHKD(payload.dueNow)}（尾數 ${fmtHKD(payload.balance)} 將於整好後 WhatsApp 通知付款）`,
+        '寄送方式：只限順豐到付',
         '——————————————',
         `電郵地址：${payload.email}`,
         `WhatsApp 聯絡電話：${payload.whatsapp}`,
@@ -1180,7 +1225,7 @@
         document.getElementById('modalWaPreview').textContent = lastWaText;
         document.getElementById('modalWaLink').href = waUrl;
         document.getElementById('confirmSubTxt').textContent = isLive
-          ? '你的訂單已成功寫入系統！請即刻按下方綠色按鈕透過 WhatsApp 過數落訂，待賣家手動確認收款後，系統將自動發送「訂單已確認」電郵。'
+          ? '你的訂單已成功寫入系統！請即刻按下方綠色按鈕透過 WhatsApp 過數落訂，待賣家確認後系統會自動發送「訂單已確認」電郵。提醒：只限順豐到付，如有尾數會喺整好之後經 WhatsApp 通知付款。'
           : '（草稿預覽模式：尚未接駁 Google Sheet 後端）你仍可立即透過下方按鈕發送完整訂單訊息至 WhatsApp。';
 
         openModal('confirmModal');
@@ -1230,7 +1275,7 @@
             <div>總額：<b>${fmtHKD(o.total)}</b>（即時應付：${fmtHKD(o.dueNow)}｜尾數：${fmtHKD(o.balance)}）</div>
             <div>下單時間：${o.createdAt}</div>
             ${o.confirmedAt ? `<div>確認時間：<b style="color:#44d62c">${o.confirmedAt}</b></div>` : ''}
-            ${o.trackingNo ? `<div>順豐運單號：<b style="color:#44d62c">${o.trackingNo}</b></div>` : ''}
+            ${o.trackingNo ? `<div>順豐運單號：<a class="sf-track-link" href="https://hk.sf-express.com/hk/tc/waybill/waybill-detail/${encodeURIComponent(o.trackingNo)}" target="_blank" rel="noopener">${o.trackingNo} ↗ 查件</a></div>` : ''}
           </div>
         `;
       } catch (e) {
@@ -1243,7 +1288,8 @@
       document.getElementById('chosenSpecsBody').innerHTML = `
         <tr><th>已選類型</th><td>${p.type.label} × ${p.qty}</td></tr>
         <tr><th>總金額</th><td>${fmtHKD(p.total)}</td></tr>
-        <tr><th>即時應付</th><td><b style="color:#44d62c">${p.type.fullPayOnly ? '全數 ' : '訂金 '}${fmtHKD(p.dueNow)}</b>${p.balance > 0 ? `（尾數 ${fmtHKD(p.balance)}）` : ''}</td></tr>
+        <tr><th>即時應付</th><td><b style="color:#44d62c">${p.type.fullPayOnly ? '全數 ' : '訂金 '}${fmtHKD(p.dueNow)}</b>${p.balance > 0 ? `（尾數 ${fmtHKD(p.balance)} 將於整好後 WhatsApp 通知付款）` : ''}</td></tr>
+        <tr><th>寄送方式</th><td>只限順豐到付（運費取件時由順豐收取）</td></tr>
         <tr><th>主控與電調</th><td>Seeed Studio XIAO ESP32-S3 + AM32 無刷電調 + 1806 1800KV</td></tr>
         <tr><th>供電規格</th><td>USB-C PD 12V / 15V（自適應電壓錶）</td></tr>
         <tr><th>保護與功能</th><td>0–11,000 RPM 安全鎖 / 321 倒數同步 / ~1s QUICK SHOOT / SLIP STOP 甩爪停機 / OTA</td></tr>
