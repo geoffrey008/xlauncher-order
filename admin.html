@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>XLauncher 賣家訂單管理後台 | By l.ctak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #111111;
+      --surface2: #1a1a1a;
+      --green: #44d62c;
+      --green-h: #53e43b;
+      --amber: #ffaa00;
+      --cyan: #38bdf8;
+      --red: #ff453a;
+      --border: #2c2c2c;
+      --tx: #ffffff;
+      --tx2: #bbbbbb;
+      --tx3: #777777;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--tx);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-nav {
+      background: #000; border-bottom: 1px solid var(--green);
+      padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .brand {
+      font-family: "Roboto Condensed", sans-serif; font-size: 19px; font-weight: 800;
+      letter-spacing: 1.2px; text-transform: uppercase; color: #fff; text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand span {
+      font-size: 11px; color: var(--green); border: 1px solid var(--green);
+      padding: 2px 7px; border-radius: 3px;
+    }
+    .nav-r { display: flex; gap: 10px; align-items: center; }
+    .nav-r a { color: #aaa; font-size: 13px; text-decoration: none; }
+    .nav-r a:hover { color: var(--green); }
+
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 26px 18px 60px; }
+
+    /* Login Gate */
+    .login-card {
+      max-width: 420px; margin: 64px auto; background: var(--surface);
+      border: 1px solid var(--border); border-top: 2px solid var(--green);
+      border-radius: 5px; padding: 28px 24px;
+    }
+    .login-card h1 {
+      margin: 0 0 8px; font-family: "Roboto Condensed", sans-serif;
+      font-size: 24px; text-transform: uppercase; letter-spacing: .8px;
+    }
+    .login-card p { margin: 0 0 18px; font-size: 13px; color: var(--tx2); }
+    .inp {
+      width: 100%; background: #090909; color: #fff; border: 1px solid #333;
+      border-radius: 4px; padding: 11px 12px; font-size: 14px; font-family: inherit; outline: none;
+    }
+    .inp:focus { border-color: var(--green); }
+    .btn {
+      border: none; border-radius: 3px; padding: 10px 16px; font-size: 13px; font-weight: 800;
+      letter-spacing: .5px; text-transform: uppercase; cursor: pointer; font-family: inherit;
+      transition: background .15s, opacity .15s;
+    }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-green { background: var(--green); color: #000; }
+    .btn-green:hover:not(:disabled) { background: var(--green-h); }
+    .btn-out { background: transparent; color: var(--green); border: 1px solid var(--green); }
+    .btn-out:hover { background: rgba(68, 214, 44, .18); }
+    .btn-gray { background: #222; color: #ddd; border: 1px solid #383838; }
+    .btn-gray:hover { border-color: #666; }
+    .btn-red { background: rgba(255, 69, 58, .15); color: #ff6b6b; border: 1px solid rgba(255, 69, 58, .45); }
+    .btn-red:hover { background: rgba(255, 69, 58, .28); }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;
+    }
+    @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 16px;
+    }
+    .kpi span { display: block; font-size: 11.5px; color: var(--tx3); text-transform: uppercase; letter-spacing: .7px; }
+    .kpi b {
+      display: block; margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #fff;
+    }
+    .kpi.warn b { color: var(--amber); }
+    .kpi.ok b { color: var(--green); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      background: var(--surface); border: 1px solid #333; color: #aaa;
+      padding: 7px 13px; border-radius: 3px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { border-color: var(--green); color: var(--green); background: #0e160c; }
+    .search-box { display: flex; gap: 8px; align-items: center; flex: 1; max-width: 360px; }
+
+    /* Order Cards */
+    .order-list { display: flex; flex-direction: column; gap: 12px; }
+    .ord-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 16px 18px;
+      border-left: 3px solid #444;
+    }
+    .ord-card.st-wait { border-left-color: var(--amber); }
+    .ord-card.st-ok { border-left-color: var(--green); }
+    .ord-card.st-ship { border-left-color: var(--cyan); }
+    .ord-card.st-cancel { border-left-color: var(--red); opacity: .68; }
+
+    .ord-hd {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding-bottom: 10px; border-bottom: 1px solid #222;
+    }
+    .ord-id { font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 700; color: #fff; }
+    .ord-time { font-size: 12px; color: var(--tx3); margin-left: 10px; }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 3px; font-size: 11.5px; font-weight: 700;
+    }
+    .pill.wait { background: rgba(255, 170, 0, .15); color: var(--amber); border: 1px solid var(--amber); }
+    .pill.ok { background: rgba(68, 214, 44, .16); color: var(--green); border: 1px solid var(--green); }
+    .pill.ship { background: rgba(56, 189, 248, .16); color: var(--cyan); border: 1px solid var(--cyan); }
+    .pill.cancel { background: rgba(255, 69, 58, .15); color: #ff6b6b; border: 1px solid #ff6b6b; }
+
+    .ord-grid {
+      margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 13px;
+    }
+    @media (max-width: 780px) { .ord-grid { grid-template-columns: 1fr; } }
+    .ord-blk { background: #0b0b0b; border: 1px solid #222; border-radius: 4px; padding: 10px 12px; line-height: 1.6; }
+    .ord-blk h4 {
+      margin: 0 0 5px; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--tx3);
+    }
+    .ord-blk b { color: #fff; }
+    .ord-blk .grn { color: var(--green); font-family: "JetBrains Mono", monospace; }
+
+    .ord-act {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid #222;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .ord-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .email-tag { font-size: 12px; color: #888; }
+    .email-tag.sent { color: var(--green); }
+
+    .err-msg { color: #ff6b6b; font-size: 13px; margin-top: 10px; min-height: 18px; }
+    .empty-box {
+      text-align: center; padding: 48px 20px; background: var(--surface);
+      border: 1px dashed #333; border-radius: 5px; color: #888; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <a href="index.html" class="brand">XLauncher <span>ADMIN 後台</span></a>
+    <div class="nav-r">
+      <a href="index.html">← 返回落訂頁</a>
+      <button type="button" class="btn btn-gray" id="btnLogout" style="display:none;padding:6px 11px;font-size:11.5px" onclick="logout()">登出</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Login View -->
+    <section class="login-card" id="loginView">
+      <h1>賣家訂單後台</h1>
+      <p>輸入你設定於 Google Apps Script（<code>ADMIN_PASSWORD</code>）嘅管理密碼，即可檢視並手動 Confirm 訂單及自動發送確認電郵。</p>
+      <div style="margin-bottom:10px">
+        <input class="inp" id="admPass" type="password" placeholder="輸入管理密碼" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button type="button" class="btn btn-green" style="width:100%" id="btnLogin" onclick="doLogin()">登入管理後台</button>
+      <div class="err-msg" id="loginErr"></div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashView" style="display:none">
+      <div class="kpi-grid">
+        <div class="kpi"><span>總訂單數</span><b id="kTotal">0</b></div>
+        <div class="kpi warn"><span>待確認收訂</span><b id="kWait">0</b></div>
+        <div class="kpi ok"><span>已確認 / 進行中</span><b id="kOk">0</b></div>
+        <div class="kpi ok"><span>有效訂單總額</span><b id="kRev">HK$0</b></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="filterTabs">
+          <button type="button" class="tab active" onclick="setFilter('ALL', this)">全部</button>
+          <button type="button" class="tab" onclick="setFilter('待確認', this)">待確認</button>
+          <button type="button" class="tab" onclick="setFilter('已確認', this)">已確認</button>
+          <button type="button" class="tab" onclick="setFilter('已發貨', this)">已發貨</button>
+          <button type="button" class="tab" onclick="setFilter('已取消', this)">已取消</button>
+        </div>
+        <div class="search-box">
+          <input class="inp" id="searchInp" type="text" placeholder="搜尋編號 / 姓名 / 電話 / 順豐碼..." oninput="renderOrders()">
+          <button type="button" class="btn btn-out" onclick="loadOrders()">重新整理</button>
+        </div>
+      </div>
+
+      <div class="order-list" id="orderList"></div>
+    </section>
+  </main>
+
+  <script>
+    // 需與 index.html 填入相同嘅 Google Apps Script Web App URL
+    const APPS_SCRIPT_URL = '';
+
+    let adminPass = sessionStorage.getItem('xl_admin_pw') || '';
+    let allOrders = [];
+    let curFilter = 'ALL';
+
+    function fmtHKD(n) { return 'HK$' + Number(n || 0).toLocaleString(); }
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    async function apiCall(payload) {
+      if (!APPS_SCRIPT_URL) throw new Error('尚未喺 admin.html 填入 Google Apps Script Web App URL');
+      const r = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.err || '操作失敗');
+      return d;
+    }
+
+    async function doLogin() {
+      const pw = document.getElementById('admPass').value.trim();
+      const err = document.getElementById('loginErr');
+      if (!pw) { err.textContent = '請輸入密碼'; return; }
+      err.textContent = '';
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true; btn.textContent = '驗證中...';
+      try {
+        const d = await apiCall({ action: 'adminList', password: pw });
+        adminPass = pw;
+        sessionStorage.setItem('xl_admin_pw', pw);
+        allOrders = d.orders || [];
+        document.getElementById('loginView').style.display = 'none';
+        document.getElementById('dashView').style.display = 'block';
+        document.getElementById('btnLogout').style.display = 'inline-block';
+        renderOrders();
+      } catch (e) {
+        err.textContent = e.message;
+      } finally {
+        btn.disabled = false; btn.textContent = '登入管理後台';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('xl_admin_pw');
+      adminPass = '';
+      allOrders = [];
+      document.getElementById('dashView').style.display = 'none';
+      document.getElementById('loginView').style.display = 'block';
+      document.getElementById('btnLogout').style.display = 'none';
+      document.getElementById('admPass').value = '';
+    }
+
+    async function loadOrders() {
+      try {
+        const d = await apiCall({ action: 'adminList', password: adminPass });
+        allOrders = d.orders || [];
+        renderOrders();
+      } catch (e) {
+        alert('讀取失敗：' + e.message);
+      }
+    }
+
+    function setFilter(st, btn) {
+      curFilter = st;
+      document.querySelectorAll('#filterTabs .tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const q = (document.getElementById('searchInp').value || '').trim().toLowerCase();
+      let waitCnt = 0, okCnt = 0, rev = 0;
+      allOrders.forEach(o => {
+        if (o.status === '待確認') waitCnt++;
+        if (o.status === '已確認' || o.status === '製作中' || o.status === '已發貨' || o.status === '已完成') okCnt++;
+        if (o.status !== '已取消') rev += Number(o.total || 0);
+      });
+      document.getElementById('kTotal').textContent = allOrders.length;
+      document.getElementById('kWait').textContent = waitCnt;
+      document.getElementById('kOk').textContent = okCnt;
+      document.getElementById('kRev').textContent = fmtHKD(rev);
+
+      const list = allOrders.filter(o => {
+        if (curFilter !== 'ALL' && o.status !== curFilter) return false;
+        if (!q) return true;
+        const blob = `${o.orderId} ${o.typeLabel} ${o.email} ${o.whatsapp} ${o.recName} ${o.recPhone} ${o.address} ${o.note} ${o.trackingNo}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      const host = document.getElementById('orderList');
+      if (!list.length) {
+        host.innerHTML = '<div class="empty-box">目前沒有符合條件嘅訂單</div>';
+        return;
+      }
+
+      host.innerHTML = '';
+      list.forEach(o => {
+        const clsMap = { '待確認': 'wait', '已確認': 'ok', '製作中': 'ok', '已發貨': 'ship', '已完成': 'ok', '已取消': 'cancel' };
+        const stCls = clsMap[o.status] || 'wait';
+        const phoneClean = String(o.whatsapp || '').replace(/\D/g, '');
+        const waPhone = phoneClean.length === 8 ? ('852' + phoneClean) : phoneClean;
+        const waHi = encodeURIComponent(`你好！有關你的 XLauncher 訂單 ${o.orderId}（${o.typeLabel} × ${o.qty}）：`);
+
+        const card = document.createElement('article');
+        card.className = `ord-card st-${stCls}`;
+        card.innerHTML = `
+          <div class="ord-hd">
+            <div>
+              <span class="ord-id">${esc(o.orderId)}</span>
+              <span class="ord-time">${esc(o.createdAt)}</span>
+            </div>
+            <span class="pill ${stCls}">${esc(o.status)}</span>
+          </div>
+          <div class="ord-grid">
+            <div class="ord-blk">
+              <h4>商品與款項</h4>
+              <div>類型：<b>${esc(o.typeLabel)} × ${esc(o.qty)}</b></div>
+              <div>總額：<b class="grn">${fmtHKD(o.total)}</b></div>
+              <div>${Number(o.balance) === 0 ? '全數應付' : '訂金'}：<b class="grn">${fmtHKD(o.dueNow)}</b>${Number(o.balance) > 0 ? ` ｜ 尾數：<b>${fmtHKD(o.balance)}</b>` : ''}</div>
+            </div>
+            <div class="ord-blk">
+              <h4>客人聯絡</h4>
+              <div>電郵：<b>${esc(o.email)}</b></div>
+              <div>WhatsApp：<b>${esc(o.whatsapp)}</b></div>
+              ${o.note ? `<div>備註：${esc(o.note)}</div>` : ''}
+            </div>
+            <div class="ord-blk">
+              <h4>收件資料</h4>
+              <div>收件人：<b>${esc(o.recName)}</b>（${esc(o.recPhone)}）</div>
+              <div>地址／順豐碼：<b>${esc(o.address)}</b></div>
+              ${o.trackingNo ? `<div>順豐單號：<b class="grn">${esc(o.trackingNo)}</b></div>` : ''}
+            </div>
+          </div>
+          <div class="ord-act">
+            <div class="ord-btns">
+              ${o.status === '待確認' ? `<button type="button" class="btn btn-green" onclick="confirmOrder('${esc(o.orderId)}', this)">✓ Confirm 訂單並自動寄 Email</button>` : ''}
+              ${(o.status === '已確認' || o.status === '製作中') ? `<button type="button" class="btn btn-out" onclick="shipOrder('${esc(o.orderId)}', this)">標記已發貨</button>` : ''}
+              ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${waHi}" target="_blank" rel="noopener" class="btn btn-gray" style="text-decoration:none">WhatsApp 客人</a>` : ''}
+              ${o.status !== '已取消' ? `<button type="button" class="btn btn-red" onclick="cancelOrder('${esc(o.orderId)}', this)">取消訂單</button>` : ''}
+            </div>
+            <div class="email-tag ${o.emailStatus && o.emailStatus.includes('已發送') ? 'sent' : ''}">
+              Email 狀態：${esc(o.emailStatus || '未發送')}${o.confirmedAt ? ` ｜ 確認時間：${esc(o.confirmedAt)}` : ''}
+            </div>
+          </div>
+        `;
+        host.appendChild(card);
+      });
+    }
+
+    async function confirmOrder(orderId, btn) {
+      if (!confirm(`確認已收到訂單 ${orderId} 嘅款項，並立即發送「訂單已確認」Email 給客人？`)) return;
+      btn.disabled = true; btn.textContent = '確認並發送 Email 中...';
+      try {
+        const d = await apiCall({ action: 'adminConfirm', password: adminPass, orderId });
+        alert(`訂單 ${orderId} 已確認！\n確認電郵：${d.emailStatus}`);
+        await loadOrders();
+      } catch (e) {
+        alert('確認失敗：' + e.message);
+        btn.disabled = false; btn.textContent = '✓ Confirm 訂單並自動寄 Email';
+      }
+    }
+
+    async function shipOrder(orderId, btn) {
+      const tracking = prompt(`輸入訂單 ${orderId} 嘅順豐運單號（可留空）：`, '');
+      if (tracking === null) return;
+      const sendMail = confirm('是否同時自動發送「已發貨通知」Email 給客人？');
+      btn.disabled = true;
+      try {
+        await apiCall({ action: 'adminUpdateStatus', password: adminPass, orderId, status: '已發貨', trackingNo: tracking.trim(), sendShipEmail: sendMail });
+        await loadOrders();
+      } catch (e) {
+        alert('更新失敗：' + e.message);
+        btn.disabled = false;
+      }
+    }
+
+    async function cancelOrder(orderId, btn) {
+      if (!confirm(`確定將訂單 ${orderId} 標記為「已取消」？`)) return;
+      btn.disabled = true;
+      try {
+        await apiCall({ action: 'adminUpdateStatus', password: adminPass, orderId, status: '已取消' });
+        await loadOrders();
+      } catch (e) {
+        alert('取消失敗：' + e.message);
+        btn.disabled = false;
+      }
+    }
+
+    // Auto-login if session password already cached
+    if (adminPass && APPS_SCRIPT_URL) {
+      document.getElementById('admPass').value = adminPass;
+      doLogin();
+    }
+  </script>
+</body>
+</html>
