@@ -143,6 +143,17 @@
     }
     .ord-blk b { color: #fff; }
     .ord-blk .grn { color: var(--green); font-family: "JetBrains Mono", monospace; }
+    .sf-track-link {
+      color: var(--green); font-family: "JetBrains Mono", monospace; font-weight: 700;
+      text-decoration: underline; text-underline-offset: 2px;
+    }
+    .sf-track-link:hover { color: #6ef05a; }
+    .sf-check-pill {
+      display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 3px;
+      font-size: 11px; font-weight: 700; color: var(--green); text-decoration: none;
+      border: 1px solid rgba(68, 214, 44, .5); background: rgba(68, 214, 44, .12);
+    }
+    .sf-check-pill:hover { background: rgba(68, 214, 44, .24); }
 
     .ord-act {
       margin-top: 12px; padding-top: 12px; border-top: 1px solid #222;
@@ -219,6 +230,9 @@
     function esc(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function sfTrackUrl(no) {
+      return 'https://hk.sf-express.com/hk/tc/waybill/waybill-detail/' + encodeURIComponent(String(no || '').trim());
     }
 
     async function apiCall(payload) {
@@ -341,16 +355,17 @@
               ${o.note ? `<div>備註：${esc(o.note)}</div>` : ''}
             </div>
             <div class="ord-blk">
-              <h4>收件資料</h4>
+              <h4>收件資料（順豐到付）</h4>
               <div>收件人：<b>${esc(o.recName)}</b>（${esc(o.recPhone)}）</div>
               <div>地址／順豐碼：<b>${esc(o.address)}</b></div>
-              ${o.trackingNo ? `<div>順豐單號：<b class="grn">${esc(o.trackingNo)}</b></div>` : ''}
+              ${o.trackingNo ? `<div>順豐單號：<a class="sf-track-link" href="${sfTrackUrl(o.trackingNo)}" target="_blank" rel="noopener">${esc(o.trackingNo)}</a><a class="sf-check-pill" href="${sfTrackUrl(o.trackingNo)}" target="_blank" rel="noopener">查運單 ↗</a></div>` : ''}
             </div>
           </div>
           <div class="ord-act">
             <div class="ord-btns">
               ${o.status === '待確認' ? `<button type="button" class="btn btn-green" onclick="confirmOrder('${esc(o.orderId)}', this)">✓ Confirm 訂單並自動寄 Email</button>` : ''}
               ${(o.status === '已確認' || o.status === '製作中') ? `<button type="button" class="btn btn-out" onclick="shipOrder('${esc(o.orderId)}', this)">標記已發貨</button>` : ''}
+              ${o.trackingNo ? `<a href="${sfTrackUrl(o.trackingNo)}" target="_blank" rel="noopener" class="btn btn-out" style="text-decoration:none">查順豐狀態 ↗</a>` : ''}
               ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${waHi}" target="_blank" rel="noopener" class="btn btn-gray" style="text-decoration:none">WhatsApp 客人</a>` : ''}
               ${o.status !== '已取消' ? `<button type="button" class="btn btn-red" onclick="cancelOrder('${esc(o.orderId)}', this)">取消訂單</button>` : ''}
             </div>
@@ -377,12 +392,13 @@
     }
 
     async function shipOrder(orderId, btn) {
-      const tracking = prompt(`輸入訂單 ${orderId} 嘅順豐運單號（可留空）：`, '');
+      const tracking = prompt(`輸入訂單 ${orderId} 嘅順豐到付運單號（可留空）：`, '');
       if (tracking === null) return;
-      const sendMail = confirm('是否同時自動發送「已發貨通知」Email 給客人？');
+      const sendMail = confirm('是否同時自動發送 Razer 風格「已發貨通知」Email 給客人？');
       btn.disabled = true;
       try {
-        await apiCall({ action: 'adminUpdateStatus', password: adminPass, orderId, status: '已發貨', trackingNo: tracking.trim(), sendShipEmail: sendMail });
+        const d = await apiCall({ action: 'adminUpdateStatus', password: adminPass, orderId, status: '已發貨', trackingNo: tracking.trim(), sendShipEmail: sendMail });
+        if (d.shipEmailStatus) alert(`訂單 ${orderId} 已標記為已發貨！\n發貨通知 Email：${d.shipEmailStatus}`);
         await loadOrders();
       } catch (e) {
         alert('更新失敗：' + e.message);
