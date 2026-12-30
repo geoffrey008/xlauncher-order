@@ -3,990 +3,1295 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0d">
-  <title>XLauncher 預訂專頁 · By l.ctak</title>
-  <meta name="description" content="XLauncher 電動無刷陀螺發射器預訂專頁（By l.ctak）— 本體 HK$250、專用支架 HK$50，Wi-Fi 手機操控、精準控速與雙向 DShot300 即時遙測。">
+  <meta name="theme-color" content="#000000">
+  <title>XLauncher 無刷電動陀螺發射器 | By l.ctak</title>
+  <meta name="description" content="XLauncher 無刷電動陀螺發射器預訂專頁（By l.ctak）— 本體 HK$250、支架 HK$50、本體+支架套裝 HK$300。支援 Wi-Fi 雙向 DShot300 精準控速與甩爪自動保護。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Roboto+Condensed:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090a0d;
-      --surface: #131419;
-      --surface2: #1b1d24;
-      --surface3: #22252f;
-      --line: rgba(255, 255, 255, .08);
-      --line-strong: rgba(255, 255, 255, .15);
-      --tx: #f5f5f7;
-      --tx2: #a1a1aa;
-      --tx3: #686872;
-      --green: #30d158;
-      --green-dim: rgba(48, 209, 88, .12);
-      --cyan: #38bdf8;
-      --cyan-dim: rgba(56, 189, 248, .12);
-      --amber: #ff9f0a;
-      --amber-dim: rgba(255, 159, 10, .13);
-      --red: #ff453a;
-      --blue: #0a84ff;
-      --radius-lg: 22px;
-      --radius-md: 15px;
-      --radius-sm: 11px;
+      --bg: #000000;
+      --surface: #111111;
+      --surface2: #1a1a1a;
+      --surface3: #222222;
+      --green: #44d62c;
+      --green-hover: #53e43b;
+      --green-dim: rgba(68, 214, 44, .14);
+      --border: #333333;
+      --border-soft: #222222;
+      --tx: #ffffff;
+      --tx2: #cccccc;
+      --tx3: #888888;
+      --red: #ff4444;
+      --amber: #ffaa00;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      padding-bottom: 112px; /* room for Razer persistent sticky bottom purchase bar */
       background: var(--bg);
       color: var(--tx);
-      line-height: 1.55;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    /* Ambient top glow + subtle mouse follow light */
-    .bg-glow {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(ellipse 80% 42% at 50% -10%, rgba(56, 189, 248, .11), transparent 68%),
-        radial-gradient(ellipse 50% 35% at 85% 20%, rgba(48, 209, 88, .06), transparent 65%);
+    /* ===== Razer Top Global Nav ===== */
+    .top-nav {
+      position: sticky; top: 0; z-index: 60;
+      background: #000000;
+      border-bottom: 1px solid var(--green);
     }
-    #mouseGlow {
-      position: fixed; top: 0; left: 0; width: 460px; height: 460px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, .07) 0%, transparent 68%);
-      pointer-events: none; z-index: 0; will-change: transform;
-      transform: translate3d(-500px, -500px, 0);
+    .top-nav-inner {
+      max-width: 1320px; margin: 0 auto; height: 58px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-
-    .container {
-      position: relative; z-index: 1;
-      max-width: 980px; margin: 0 auto; padding: 0 18px 80px;
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #fff; text-decoration: none !important;
     }
-
-    /* Top Nav */
-    .nav {
-      position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      background: rgba(9, 10, 13, .76);
-      border-bottom: 1px solid var(--line);
+    .brand-title {
+      font-family: "Roboto Condensed", "Inter", sans-serif;
+      font-size: 20px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;
     }
-    .nav-inner {
-      max-width: 980px; margin: 0 auto; padding: 12px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    .brand-by {
+      font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+      color: var(--green); border: 1px solid rgba(68, 214, 44, .45);
+      padding: 2px 7px; border-radius: 3px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tx); }
-    .brand-name { font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
-    .brand-chip {
-      font-size: 10.5px; font-weight: 600; color: var(--tx2);
-      background: rgba(255, 255, 255, .06); border: 1px solid var(--line);
-      padding: 2px 8px; border-radius: 6px;
-    }
-    .nav-links { display: flex; align-items: center; gap: 16px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
     .nav-links a {
-      font-size: 13px; font-weight: 500; color: var(--tx2); text-decoration: none;
-      transition: color .15s ease;
+      color: #b5b5b5; font-size: 13.5px; font-weight: 500; transition: color .15s;
+      text-decoration: none;
     }
-    .nav-links a:hover { color: var(--tx); }
-    .nav-cta {
-      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      background: var(--green); color: #041608 !important;
-      box-shadow: 0 4px 16px rgba(48, 209, 88, .22);
+    .nav-links a:hover { color: #ffffff; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-btn-outline {
+      background: transparent; color: var(--green); border: 1px solid var(--green);
+      border-radius: 3px; padding: 6px 12px; font-size: 12px; font-weight: 700;
+      letter-spacing: .5px; text-transform: uppercase; cursor: pointer;
+      transition: background .15s;
     }
-    @media (max-width: 600px) {
-      .nav-links .hide-sm { display: none; }
+    .nav-btn-outline:hover { background: rgba(68, 214, 44, .2); }
+    .nav-admin {
+      color: #777; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .nav-admin:hover { color: #fff; text-decoration: none; }
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .top-nav-inner { padding: 0 14px; }
+      .brand-title { font-size: 17px; }
     }
 
-    /* Draft Banner */
-    .draft-banner {
-      margin: 18px 0 0;
-      padding: 9px 14px; border-radius: 12px;
-      background: rgba(255, 159, 10, .09); border: 1px solid rgba(255, 159, 10, .28);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      font-size: 12.5px; color: #ffd180;
+    /* ===== Razer Neutral-Gray Promo / Notice Bar ===== */
+    .promo-bar {
+      background: #4d4d4d;
+      color: #ffffff;
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 13px;
+      line-height: 1.4;
     }
-    .draft-banner b { color: #ffab40; }
+    .promo-bar a { color: #ffffff; text-decoration: underline; font-weight: 600; margin-left: 6px; }
+    .promo-bar a:hover { color: var(--green); }
 
-    /* Hero */
-    .hero {
-      padding: 36px 0 28px;
-      display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center;
+    /* ===== Main Two-Column Razer Product Configurator ===== */
+    .pdp-wrap {
+      max-width: 1320px; margin: 0 auto; padding: 28px 24px 48px;
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 44px; align-items: start;
     }
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; padding: 26px 0 18px; gap: 20px; }
+    @media (max-width: 980px) {
+      .pdp-wrap { grid-template-columns: 1fr; gap: 28px; padding: 20px 16px 36px; }
     }
-    .pill-status {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
-      color: var(--cyan); background: var(--cyan-dim); border: 1px solid rgba(56, 189, 248, .28);
-      margin-bottom: 14px;
-    }
-    .pill-status::before {
-      content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
-    .hero h1 {
-      margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 800;
-      letter-spacing: -1.1px; line-height: 1.12;
-    }
-    .hero h1 span {
-      background: linear-gradient(95deg, #f5f5f7 20%, #38bdf8 85%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero-sub {
-      margin: 0 0 22px; font-size: 15px; color: var(--tx2); max-width: 500px;
-    }
-    .hero-price-row {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px;
-    }
-    .price-chip {
-      display: inline-flex; align-items: baseline; gap: 8px;
-      padding: 9px 14px; border-radius: 14px;
-      background: var(--surface); border: 1px solid var(--line-strong);
-    }
-    .price-chip span { font-size: 12.5px; color: var(--tx2); font-weight: 600; }
-    .price-chip b {
-      font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: var(--tx);
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      border: none; border-radius: 14px; padding: 13px 20px; font-size: 14.5px; font-weight: 700;
-      cursor: pointer; text-decoration: none; font-family: inherit;
-      transition: transform .13s ease, filter .15s ease, background .15s ease;
-    }
-    .btn:active:not(:disabled) { transform: scale(.98); }
-    .btn:disabled { opacity: .45; cursor: not-allowed; }
-    .btn-primary {
-      background: linear-gradient(180deg, #32d74b 0%, #24b63c 100%);
-      color: #041608;
-      box-shadow: 0 6px 22px rgba(48, 209, 88, .25), inset 0 1px 0 rgba(255, 255, 255, .32);
-    }
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
-    .btn-secondary {
-      background: var(--surface2); border: 1px solid var(--line-strong); color: var(--tx);
-    }
-    .btn-secondary:hover { background: var(--surface3); }
-    .btn-tg {
-      background: rgba(56, 189, 248, .14); border: 1px solid rgba(56, 189, 248, .35); color: #7dd3fc;
-    }
-    .btn-tg:hover { background: rgba(56, 189, 248, .22); }
+    /* Left Column: Sticky Gallery & Highlights */
+    .pdp-left { position: sticky; top: 82px; }
+    @media (max-width: 980px) { .pdp-left { position: static; } }
 
-    /* Hero Showcase Card (Photo Placeholder + Live Mini Tachometer) */
-    .showcase {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius-lg); padding: 18px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 18px 42px rgba(0, 0, 0, .5);
+    .pdp-h1 {
+      margin: 0 0 6px; font-size: clamp(24px, 3vw, 32px); font-weight: 700;
+      letter-spacing: -.3px; color: #fff;
     }
-    .photo-slot {
-      position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, .14), #0c0d11 72%);
-      border: 1px dashed rgba(255, 255, 255, .16);
+    .pdp-sub {
+      margin: 0 0 18px; font-size: 14px; color: var(--tx2);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+
+    .gallery-grid {
+      display: grid; grid-template-columns: 68px 1fr; gap: 14px; align-items: start;
+    }
+    @media (max-width: 560px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .thumb-rail { order: 2; flex-direction: row !important; justify-content: center; }
+    }
+    .thumb-rail { display: flex; flex-direction: column; gap: 10px; }
+    .thumb-item {
+      width: 66px; height: 66px; border-radius: 4px; overflow: hidden;
+      background: #111; border: 1px solid #333; cursor: pointer; padding: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 16px; text-align: center;
+      color: #888; font-size: 10px; font-weight: 600; transition: border-color .15s;
+      position: relative;
     }
-    .photo-slot img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .slot-badge {
-      position: absolute; top: 10px; left: 10px;
-      font-size: 10.5px; font-weight: 700; letter-spacing: .5px;
-      padding: 3px 9px; border-radius: 999px;
-      background: rgba(9, 10, 13, .78); border: 1px solid var(--line-strong); color: var(--tx2);
-    }
-    .rpm-demo {
-      font-family: "JetBrains Mono", monospace; font-size: 32px; font-weight: 800;
-      letter-spacing: -1px; margin-top: 4px; color: var(--tx);
-    }
-    .rpm-demo-lbl { font-size: 11px; color: var(--tx3); letter-spacing: 1.5px; text-transform: uppercase; }
-    .slot-hint {
-      margin-top: 10px; font-size: 11.5px; color: var(--tx3);
-      background: rgba(255, 255, 255, .04); padding: 4px 10px; border-radius: 999px;
-    }
-    .showcase-meta {
-      margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
-      font-size: 11.5px; color: var(--tx3); font-family: "JetBrains Mono", monospace;
-    }
-    .showcase-meta b { color: var(--green); }
+    .thumb-item:hover { border-color: #777; color: #fff; }
+    .thumb-item.active { border: 2px solid var(--green); color: var(--green); }
+    .thumb-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-    /* Section Headings */
-    .sec-head {
-      margin: 42px 0 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    }
-    .sec-eyebrow {
-      font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--cyan);
-      margin-bottom: 4px;
-    }
-    .sec-title { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.5px; }
-    .sec-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--tx2); }
-
-    /* Feature Bento */
-    .bento {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-    }
-    @media (max-width: 820px) { .bento { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 460px) { .bento { grid-template-columns: 1fr; } }
-    .bento-card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 18px; padding: 16px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
-    }
-    .bento-ic {
-      width: 34px; height: 34px; border-radius: 10px; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--surface2); border: 1px solid var(--line); color: var(--cyan);
-    }
-    .bento-card h3 { margin: 0 0 5px; font-size: 14.5px; font-weight: 700; }
-    .bento-card p { margin: 0; font-size: 12.5px; color: var(--tx2); line-height: 1.5; }
-
-    /* Quick Preset Bar */
-    .preset-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
-    }
-    .preset-btn {
-      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      background: var(--surface); border: 1px solid var(--line-strong); color: var(--tx2);
-      cursor: pointer; font-family: inherit; transition: all .15s ease;
-    }
-    .preset-btn:hover { border-color: rgba(56, 189, 248, .5); color: var(--tx); }
-    .preset-btn.active {
-      background: var(--green-dim); border-color: rgba(48, 209, 88, .45); color: var(--green);
-    }
-
-    /* Order Layout */
-    .order-grid {
-      display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: start;
-    }
-    @media (max-width: 840px) { .order-grid { grid-template-columns: 1fr; } }
-
-    .products-col { display: flex; flex-direction: column; gap: 14px; }
-    .prod-card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius-lg); padding: 18px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
-      transition: border-color .18s ease, box-shadow .18s ease;
-    }
-    .prod-card.selected {
-      border-color: rgba(48, 209, 88, .42);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 0 0 1px rgba(48, 209, 88, .12);
-    }
-    .prod-top {
-      display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: start;
-    }
-    @media (max-width: 460px) { .prod-top { grid-template-columns: 1fr; } }
-    .prod-thumb {
-      aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden;
-      background: linear-gradient(145deg, #171922, #0d0e13);
-      border: 1px dashed rgba(255, 255, 255, .15);
+    .stage-box {
+      position: relative; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #1e231d 0%, #0b0c0b 52%, #000000 100%);
+      border: 1px solid #222;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: var(--tx3); font-size: 11px; text-align: center; padding: 8px; position: relative;
+      padding: 24px; text-align: center;
     }
-    .prod-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .prod-tag {
-      display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .4px;
-      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
-      background: var(--cyan-dim); color: var(--cyan);
+    .stage-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .stage-tag {
+      position: absolute; top: 12px; left: 12px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase;
+      color: var(--green); background: rgba(0, 0, 0, .82);
+      border: 1px solid rgba(68, 214, 44, .45); padding: 3px 9px; border-radius: 3px;
     }
-    .prod-tag.acc { background: var(--amber-dim); color: var(--amber); }
-    .prod-head-row {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    .stage-rpm {
+      font-family: "JetBrains Mono", monospace; font-size: 36px; font-weight: 700;
+      color: #fff; letter-spacing: -1px; margin-top: 2px;
     }
-    .prod-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.3px; }
-    .prod-price {
-      font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 800; color: var(--tx);
+    .stage-cap { font-size: 11px; letter-spacing: 1.8px; color: var(--green); font-weight: 700; text-transform: uppercase; }
+    .stage-note { margin-top: 10px; font-size: 12px; color: #888; max-width: 320px; }
+    .stage-nav {
+      position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; z-index: 3;
     }
-    .prod-desc { margin: 6px 0 10px; font-size: 13px; color: var(--tx2); }
-    .prod-bullets {
-      margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px;
+    .stage-arrow {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #444;
+      background: rgba(20, 20, 20, .85); color: #fff; font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: border-color .15s;
     }
-    .prod-bullets li {
-      font-size: 11.5px; color: var(--tx2);
-      background: var(--surface2); border: 1px solid var(--line);
-      padding: 3px 9px; border-radius: 8px;
+    .stage-arrow:hover { border-color: var(--green); color: var(--green); }
+
+    .stage-indicators {
+      display: flex; justify-content: center; gap: 6px; margin-top: 12px;
+    }
+    .ind-bar {
+      height: 4px; width: 14px; border-radius: 2px; background: #555; border: none; padding: 0;
+      cursor: pointer; transition: all .2s;
+    }
+    .ind-bar.active { width: 26px; background: #ffffff; }
+
+    .pdp-bullets {
+      margin: 20px auto 0; padding: 0; list-style: none; max-width: 440px; text-align: center;
+      display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--tx2);
+    }
+    .pdp-specs-link {
+      display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600;
+      color: var(--green); cursor: pointer; background: none; border: none; font-family: inherit;
+    }
+    .pdp-specs-link:hover { text-decoration: underline; }
+
+    .trust-row {
+      margin-top: 22px; padding-top: 18px; border-top: 1px solid #222;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center;
+    }
+    .trust-it { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 11.5px; color: #aaa; }
+    .trust-ic {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid #444;
+      display: flex; align-items: center; justify-content: center; color: var(--green);
     }
 
-    .prod-foot {
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .sub-read { font-size: 12.5px; color: var(--tx3); }
-    .sub-read b { font-family: "JetBrains Mono", monospace; color: var(--tx); font-size: 14px; }
+    /* Right Column: Razer Configurator Stack */
+    .pdp-right { display: flex; flex-direction: column; gap: 22px; }
 
-    /* Stepper */
-    .stepper {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: var(--surface2); border: 1px solid var(--line-strong);
-      border-radius: 12px; padding: 3px;
-    }
-    .step-btn {
-      width: 34px; height: 34px; border: none; border-radius: 9px;
-      background: transparent; color: var(--tx); font-size: 18px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      transition: background .12s ease;
-    }
-    .step-btn:hover:not(:disabled) { background: rgba(255, 255, 255, .09); }
-    .step-btn:disabled { opacity: .3; cursor: not-allowed; }
-    .step-val {
-      min-width: 32px; text-align: center;
-      font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700;
-    }
-
-    /* Checkout Panel */
-    .checkout-card {
-      position: sticky; top: 72px;
-      background: var(--surface); border: 1px solid var(--line-strong);
-      border-radius: var(--radius-lg); padding: 20px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 40px rgba(0, 0, 0, .45);
-    }
-    .ck-title {
-      margin: 0 0 12px; font-size: 16px; font-weight: 800;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .ck-badge {
-      font-size: 11px; font-weight: 600; color: var(--green);
-      background: var(--green-dim); padding: 2px 9px; border-radius: 999px;
-    }
-    .summary-list {
-      display: flex; flex-direction: column; gap: 7px;
-      padding: 12px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--line);
+    .callout-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 5px;
+      padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
       font-size: 13px;
     }
-    .sum-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .sum-row span { color: var(--tx2); }
-    .sum-row b { font-family: "JetBrains Mono", monospace; }
-    .sum-empty { color: var(--tx3); text-align: center; padding: 6px 0; font-size: 12.5px; }
-    .sum-total {
-      margin-top: 6px; padding-top: 9px; border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; align-items: baseline;
-    }
-    .sum-total span { font-size: 13px; font-weight: 600; color: var(--tx2); }
-    .sum-total strong {
-      font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 800; color: var(--green);
-      letter-spacing: -.5px;
+    .callout-box strong { color: #fff; display: block; margin-bottom: 2px; }
+    .callout-box span { color: var(--tx3); font-size: 12px; }
+    .callout-pill {
+      flex-shrink: 0; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
+      color: var(--green); border: 1px solid var(--green); padding: 4px 10px; border-radius: 3px;
     }
 
-    /* Form Fields */
-    .form-grp { margin-top: 12px; }
-    .form-lbl {
-      display: block; font-size: 12px; font-weight: 600; color: var(--tx2); margin-bottom: 5px;
+    .cfg-sec { border-bottom: 1px solid #222; padding-bottom: 22px; }
+    .cfg-sec:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .cfg-hd {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px;
     }
-    .form-lbl em { color: var(--red); font-style: normal; margin-left: 2px; }
-    .inp, .sel, .txt {
-      width: 100%; background: var(--surface2); color: var(--tx);
-      border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
-      padding: 10px 12px; font-size: 13.5px; font-family: inherit; outline: none;
-      transition: border-color .15s ease;
+    .cfg-hd h2 {
+      margin: 0; font-size: 16.5px; font-weight: 700; color: #fff; letter-spacing: .2px;
     }
-    .inp:focus, .sel:focus, .txt:focus { border-color: var(--cyan); }
-    .txt { min-height: 64px; resize: vertical; }
-    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    @media (max-width: 460px) { .form-2col { grid-template-columns: 1fr; } }
+    .cfg-hd span { font-size: 12px; color: var(--tx3); }
 
-    .chk-row {
+    /* Razer Variant Option Cards */
+    .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 560px) { .type-grid { grid-template-columns: 1fr; } }
+    .type-card {
+      background: var(--surface); border: 1px solid #333; border-radius: 5px;
+      padding: 16px 14px; cursor: pointer; text-align: left; color: #fff; font-family: inherit;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 112px;
+      transition: border-color .15s, background .15s; position: relative;
+    }
+    .type-card:hover { border-color: #666; background: #151515; }
+    .type-card.selected {
+      border: 2px solid var(--green); background: #0e160c;
+      padding: 15px 13px;
+    }
+    .type-badge {
+      position: absolute; top: 8px; right: 8px;
+      font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+      background: var(--green); color: #000; padding: 2px 6px; border-radius: 2px;
+    }
+    .type-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .type-price {
+      font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: #fff;
+    }
+    .type-dep { font-size: 11.5px; color: var(--green); margin-top: 8px; font-weight: 600; }
+    .type-sub { font-size: 11.5px; color: var(--tx3); margin-top: 2px; }
+
+    /* Quantity & Live Pricing Box */
+    .qty-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid #333; border-radius: 5px; padding: 12px 16px;
+    }
+    .stepper {
+      display: inline-flex; align-items: center; border: 1px solid #444; border-radius: 3px; background: #000;
+    }
+    .step-btn {
+      width: 36px; height: 34px; border: none; background: transparent; color: #fff;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .step-btn:hover:not(:disabled) { background: #222; color: var(--green); }
+    .step-btn:disabled { opacity: .3; cursor: not-allowed; }
+    .step-val {
+      min-width: 38px; text-align: center;
+      font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700;
+    }
+    .pay-breakdown {
+      display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: #aaa;
+    }
+    .pay-breakdown b { font-family: "JetBrains Mono", monospace; color: #fff; font-size: 14px; }
+    .pay-breakdown b.accent { color: var(--green); }
+
+    /* Form Fields (Razer Dark Sharp Inputs) */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .fld { display: flex; flex-direction: column; gap: 5px; }
+    .fld.full { grid-column: 1 / -1; }
+    .fld-lbl {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 600; color: #ccc;
+    }
+    .fld-lbl em { color: var(--green); font-style: normal; margin-left: 2px; }
+    .same-btn {
+      background: transparent; border: 1px solid #444; color: #bbb; border-radius: 3px;
+      font-size: 11px; padding: 2px 7px; cursor: pointer; font-family: inherit;
+    }
+    .same-btn:hover { border-color: var(--green); color: var(--green); }
+
+    .inp, .txt {
+      width: 100%; background: var(--surface); color: #fff;
+      border: 1px solid #333; border-radius: 4px;
+      padding: 11px 12px; font-size: 13.5px; font-family: inherit; outline: none;
+      transition: border-color .15s;
+    }
+    .inp:focus, .txt:focus { border-color: var(--green); }
+    .inp[readonly] { color: var(--green); font-weight: 700; background: #0d120c; border-color: rgba(68, 214, 44, .35); }
+    .txt { min-height: 76px; resize: vertical; }
+    .fld-hint { font-size: 11.5px; color: #888; line-height: 1.4; }
+    .fld-hint b { color: #ddd; }
+
+    .agree-row {
       margin-top: 12px; display: flex; align-items: flex-start; gap: 9px;
-      font-size: 12px; color: var(--tx2); line-height: 1.48; cursor: pointer;
+      font-size: 12px; color: #bbb; line-height: 1.5; cursor: pointer;
     }
-    .chk-row input { margin-top: 3px; accent-color: var(--green); width: 15px; height: 15px; flex-shrink: 0; }
+    .agree-row input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
+    .form-err { margin-top: 8px; font-size: 12.5px; color: #ff6b6b; font-weight: 600; min-height: 18px; }
 
-    .preview-box {
-      margin-top: 12px; padding: 10px 12px; border-radius: 12px;
-      background: #0d0e13; border: 1px solid var(--line);
-      font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #b8b8c2;
-      white-space: pre-wrap; word-break: break-word; line-height: 1.5; max-height: 150px; overflow-y: auto;
+    /* Inline Submit Row (in addition to Sticky Bottom Bar) */
+    .inline-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .btn-rz {
+      background: var(--green); color: #000000; border: none; border-radius: 3px;
+      padding: 13px 24px; font-size: 13.5px; font-weight: 800; letter-spacing: .8px;
+      text-transform: uppercase; cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background .15s, opacity .15s;
+    }
+    .btn-rz:hover:not(:disabled) { background: var(--green-hover); }
+    .btn-rz:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-rz-out {
+      background: transparent; color: var(--green); border: 2px solid var(--green); border-radius: 3px;
+      padding: 11px 18px; font-size: 13px; font-weight: 700; letter-spacing: .6px;
+      text-transform: uppercase; cursor: pointer; font-family: inherit;
+      transition: background .15s;
+    }
+    .btn-rz-out:hover { background: rgba(68, 214, 44, .2); }
+
+    /* ===== Below-the-Fold Razer Editorial & Tech Specs ===== */
+    .rz-section {
+      border-top: 1px solid #222;
+      padding: 56px 24px;
+      max-width: 1320px; margin: 0 auto;
+    }
+    .rz-sec-title {
+      font-family: "Roboto Condensed", "Inter", sans-serif;
+      font-size: 26px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      margin: 0 0 24px; color: #fff; position: relative; padding-top: 14px;
+    }
+    .rz-sec-title::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 80px; height: 2px; background: var(--green);
     }
 
-    .ck-actions { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .ck-actions .btn { width: 100%; }
-    .ck-sub-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .ck-err {
-      margin-top: 8px; font-size: 12px; color: #ff8a80; text-align: center; min-height: 16px;
+    .feat-cards {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
     }
+    @media (max-width: 900px) { .feat-cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .feat-cards { grid-template-columns: 1fr; } }
+    .feat-card {
+      background: var(--surface); border: 1px solid #222; border-radius: 4px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .feat-top {
+      padding: 22px 18px 16px; border-bottom: 1px solid #222;
+      background: linear-gradient(180deg, #161816 0%, #111111 100%);
+    }
+    .feat-kicker {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+      color: var(--green); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .feat-top h3 { margin: 0; font-size: 16px; font-weight: 700; color: #fff; }
+    .feat-body { padding: 14px 18px 18px; font-size: 13px; color: #bbb; flex: 1; }
 
-    /* FAQ / Notes */
-    .faq-list { display: flex; flex-direction: column; gap: 10px; }
-    details.faq {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 14px 18px;
+    /* Razer Pure-Black Ruled Tech Specs Table */
+    .spec-table { width: 100%; border-collapse: collapse; }
+    .spec-table tr { border-bottom: 1px solid #222; }
+    .spec-table tr:first-child { border-top: 1px solid #222; }
+    .spec-table th {
+      width: 28%; text-align: left; padding: 16px 18px 16px 0; vertical-align: top;
+      font-size: 13.5px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .4px;
     }
-    details.faq summary {
-      cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 700;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    .spec-table td {
+      padding: 16px 0; font-size: 13.5px; color: #ccc; line-height: 1.65;
     }
-    details.faq summary::-webkit-details-marker { display: none; }
-    details.faq summary::after { content: '+'; font-size: 18px; color: var(--tx3); font-weight: 500; }
-    details.faq[open] summary::after { content: '−'; color: var(--cyan); }
-    details.faq p { margin: 10px 0 2px; font-size: 13px; color: var(--tx2); line-height: 1.65; }
+    @media (max-width: 640px) {
+      .spec-table, .spec-table tbody, .spec-table tr, .spec-table th, .spec-table td { display: block; width: 100%; }
+      .spec-table th { padding: 14px 0 4px; color: var(--green); }
+      .spec-table td { padding: 0 0 14px; }
+    }
 
     /* Footer */
     footer {
-      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font-size: 12.5px; color: var(--tx3);
+      border-top: 1px solid #222; background: #0a0a0a;
+      padding: 36px 24px 48px;
     }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 14px; }
-    .foot-links a { color: var(--tx2); text-decoration: none; }
-    .foot-links a:hover { color: var(--cyan); }
+    .foot-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      font-size: 12.5px; color: #888;
+    }
+    .foot-motto {
+      font-family: "Roboto Condensed", sans-serif; font-size: 14px; font-weight: 800;
+      letter-spacing: 1.4px; color: var(--green); text-transform: uppercase;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a { color: #aaa; }
+    .foot-links a:hover { color: var(--green); }
 
-    /* Toast */
+    /* ===== Razer Persistent Sticky Bottom Purchase Bar ===== */
+    .sticky-buy {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+      background: #141414; border-top: 1px solid var(--green);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, .75);
+    }
+    .sticky-buy-inner {
+      max-width: 1320px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .sb-left { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .sb-col { font-size: 12px; color: #999; line-height: 1.4; }
+    .sb-col b { color: #fff; display: block; font-size: 13px; }
+    .sb-right { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+    .sb-price-blk { text-align: right; line-height: 1.25; }
+    .sb-due {
+      font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; color: #fff;
+    }
+    .sb-due span { font-size: 12px; font-weight: 600; color: var(--green); margin-right: 4px; }
+    .sb-total { font-size: 11.5px; color: #999; }
+    @media (max-width: 820px) {
+      .sb-left { display: none; }
+      .sticky-buy-inner { padding: 10px 14px; }
+      .sb-right { width: 100%; justify-content: space-between; gap: 10px; }
+      .sb-price-blk { text-align: left; }
+      .sb-due { font-size: 17px; }
+      .sticky-buy .btn-rz { padding: 11px 16px; font-size: 12.5px; }
+    }
+
+    /* ===== Modals (Specs / Order Confirmed / Order Lookup) ===== */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 90;
+      background: rgba(0, 0, 0, .82); backdrop-filter: blur(6px);
+      padding: 18px; overflow-y: auto; align-items: center; justify-content: center;
+    }
+    .modal-bg.show { display: flex; }
+    .modal-box {
+      background: #111111; border: 1px solid #333; border-top: 2px solid var(--green);
+      border-radius: 5px; max-width: 540px; width: 100%; padding: 24px;
+      position: relative; box-shadow: 0 24px 60px rgba(0, 0, 0, .85);
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; background: #222; border: 1px solid #444;
+      color: #ccc; width: 30px; height: 30px; border-radius: 3px; cursor: pointer; font-size: 16px;
+    }
+    .modal-close:hover { border-color: var(--green); color: var(--green); }
+    .modal-title {
+      margin: 0 0 10px; font-family: "Roboto Condensed", sans-serif;
+      font-size: 22px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
+    }
+    .oid-box {
+      margin: 14px 0; padding: 14px; background: #0a1209; border: 1px solid var(--green);
+      border-radius: 4px; text-align: center;
+    }
+    .oid-box span { display: block; font-size: 11px; color: #999; letter-spacing: 1px; text-transform: uppercase; }
+    .oid-box strong {
+      font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--green); letter-spacing: 1px;
+    }
+    .msg-pre {
+      background: #080808; border: 1px solid #2b2b2b; border-radius: 4px; padding: 12px;
+      font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #ccc;
+      white-space: pre-wrap; max-height: 180px; overflow-y: auto; margin: 12px 0;
+    }
+    .status-pill {
+      display: inline-block; padding: 4px 10px; border-radius: 3px; font-size: 12px; font-weight: 700;
+      background: #222; color: #fff;
+    }
+    .status-pill.ok { background: rgba(68, 214, 44, .18); color: var(--green); border: 1px solid var(--green); }
+    .status-pill.wait { background: rgba(255, 170, 0, .15); color: var(--amber); border: 1px solid var(--amber); }
+
     .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: #1d2029; border: 1px solid rgba(48, 209, 88, .45); color: var(--tx);
-      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, .6);
-      opacity: 0; pointer-events: none; transition: all .22s ease; z-index: 99;
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%) translateY(14px);
+      background: #1a1a1a; border: 1px solid var(--green); color: #fff;
+      padding: 9px 18px; border-radius: 3px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all .2s; z-index: 100;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <div id="mouseGlow"></div>
-
-  <nav class="nav">
-    <div class="nav-inner">
+  <!-- Top Nav -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
       <a href="#" class="brand">
         <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-          <circle cx="13" cy="13" r="10.8" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
-          <circle cx="13" cy="13" r="10.8" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-dasharray="15.5 7.12" transform="rotate(-18 13 13)"/>
-          <path d="M9.6 9.6L16.4 16.4M16.4 9.6L9.6 16.4" stroke="#f5f5f7" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="13" cy="13" r="10.8" stroke="#333" stroke-width="1.4"/>
+          <circle cx="13" cy="13" r="10.8" stroke="#44d62c" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="15.5 7.12" transform="rotate(-18 13 13)"/>
+          <path d="M9.6 9.6L16.4 16.4M16.4 9.6L9.6 16.4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <span class="brand-name">XLauncher</span>
-        <span class="brand-chip">By l.ctak</span>
+        <span class="brand-title">XLauncher</span>
+        <span class="brand-by">By l.ctak</span>
       </a>
-      <div class="nav-links">
-        <a href="#features" class="hide-sm">產品特點</a>
-        <a href="#order" class="hide-sm">選擇款式</a>
-        <a href="#faq" class="hide-sm">常見問題</a>
-        <a href="#order" class="nav-cta">立即落訂</a>
+
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#configurator">選擇配置與落訂</a>
+        <a href="#highlights">產品特點</a>
+        <a href="#tech-specs">技術規格</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="nav-btn-outline" onclick="openLookupModal()">查詢訂單</button>
+        <a href="admin.html" class="nav-admin" title="賣家確認訂單後台">後台</a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main class="container">
-    <!-- Draft Notice (日後正式開訂可以直接刪除或改為批次公告) -->
-    <div class="draft-banner" id="draftBanner">
-      <span>🚧 <b>草稿預覽版（Draft）</b>：頁面規格、相片、交收與付款細則將陸續補充，目前已可試用計價及落訂流程。</span>
-      <span>幣別：<b>HKD</b></span>
-    </div>
+  <!-- Razer-style Top Announcement Bar -->
+  <div class="promo-bar">
+    XLauncher 預訂專頁（Draft）— 本體 / 套裝先付訂金 <b>HK$100</b>，單買支架直接全付 <b>HK$50</b> · 確認收訂後自動寄出確認電郵
+    <a href="javascript:void(0)" onclick="openLookupModal()">查詢訂單進度 &gt;</a>
+  </div>
 
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <div class="pill-status" id="heroStatus">PRE-ORDER DRAFT · 接受預訂</div>
-        <h1><span>XLauncher</span><br>無刷電動陀螺發射器</h1>
-        <p class="hero-sub">
-          專為 Beyblade X 設計嘅手機 Wi-Fi 控速電動發射器。無刷直驅配合雙向 DShot300 即時轉速遙測，準確鎖定目標轉速，練習測試、對戰數據化一目了然。
-        </p>
+  <!-- Main Split Configurator (Razer BlackWidow V4 75% Style) -->
+  <main class="pdp-wrap" id="configurator">
+    <!-- Left Column: Sticky Gallery & Summary -->
+    <section class="pdp-left">
+      <h1 class="pdp-h1">XLauncher 無刷電動陀螺發射器</h1>
+      <div class="pdp-sub">
+        <span>Wi-Fi 雙向 DShot300 精準控速發射器 · By l.ctak</span>
+        <a href="#tech-specs">查看完整規格 &gt;</a>
+      </div>
 
-        <div class="hero-price-row">
-          <div class="price-chip">
-            <span>發射器本體</span>
-            <b id="heroMainPrice">HK$250</b>
+      <div class="gallery-grid">
+        <div class="thumb-rail" id="thumbRail"></div>
+        <div>
+          <div class="stage-box" id="stageBox">
+            <span class="stage-tag" id="stageTag">STUDIO PREVIEW</span>
+            <div id="stageVisual"></div>
+            <div class="stage-nav">
+              <button type="button" class="stage-arrow" onclick="stepSlide(-1)" aria-label="上一張">‹</button>
+              <button type="button" class="stage-arrow" onclick="stepSlide(1)" aria-label="下一張">›</button>
+            </div>
           </div>
-          <div class="price-chip">
-            <span>專用支架</span>
-            <b id="heroStandPrice">HK$50</b>
-          </div>
-        </div>
-
-        <div class="hero-actions">
-          <a href="#order" class="btn btn-primary">立即選購落訂 ↓</a>
-          <a href="#features" class="btn btn-secondary">了解規格特點</a>
+          <div class="stage-indicators" id="stageInds"></div>
         </div>
       </div>
 
-      <div class="showcase">
-        <div class="photo-slot" id="heroPhotoSlot">
-          <span class="slot-badge">HERO 相片預留位</span>
-          <!-- Subtle animated X-Rail tachometer preview until real product photo is added -->
-          <svg width="140" height="96" viewBox="0 0 260 176" fill="none" aria-hidden="true">
-            <path d="M 32.57 157.46 A 104 104 0 1 1 227.43 157.46" stroke="rgba(255,255,255,0.13)" stroke-width="4" stroke-dasharray="2.5 5.2"/>
-            <path d="M 41.67 154.15 A 94 94 0 1 1 218.33 154.15" stroke="rgba(255,255,255,0.08)" stroke-width="9" stroke-linecap="round"/>
-            <path id="heroArc" d="M 41.67 154.15 A 94 94 0 1 1 218.33 154.15" stroke="#30d158" stroke-width="9" stroke-linecap="round" stroke-dasharray="360.9" stroke-dashoffset="162"/>
-          </svg>
-          <div class="rpm-demo" id="demoRpm">11,000</div>
-          <div class="rpm-demo-lbl">TARGET RPM · DSHOT300</div>
-          <div class="slot-hint">日後放入 XLauncher 實物靚相即可自動替換</div>
+      <ul class="pdp-bullets">
+        <li>預設 0–11,000 RPM 安全轉速鎖（支援解鎖高轉模式至 20,000 RPM）</li>
+        <li>321 GO SHOOT 原聲倒數同步 ＋ 約 1 秒直衝 QUICK SHOOT</li>
+        <li>免感應器 0.1s 甩爪自動斷油保護（SLIP STOP）＋ 即時溫度／PD 電壓遙測</li>
+      </ul>
+
+      <div style="text-align:center">
+        <button type="button" class="pdp-specs-link" onclick="openSpecsModal()">查看已選配置與規格表 &gt;</button>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-it">
+          <div class="trust-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <span>USB-C PD 12V / 15V</span>
         </div>
-        <div class="showcase-meta">
-          <span>ESP32-S3 · AM32 · 1806 1800KV</span>
-          <b>Wi-Fi 免 App</b>
+        <div class="trust-it">
+          <div class="trust-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <span>手機 Wi-Fi 免裝 App</span>
+        </div>
+        <div class="trust-it">
+          <div class="trust-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <span>確認收訂自動發電郵</span>
         </div>
       </div>
     </section>
 
-    <!-- Key Highlights -->
-    <section id="features">
-      <div class="sec-head">
+    <!-- Right Column: Scrollable Configurator & Order Form -->
+    <section class="pdp-right">
+      <div class="callout-box">
         <div>
-          <div class="sec-eyebrow">ENGINEERING HIGHLIGHTS</div>
-          <h2 class="sec-title">核心特點</h2>
+          <strong>落訂流程（HKD）</strong>
+          <span>填妥以下資料提交訂單 → 經 WhatsApp 支付訂金（單買支架付全數）→ 賣家手動確認後自動寄送確認 Email。</span>
         </div>
+        <span class="callout-pill" id="backendBadge">DRAFT</span>
       </div>
-      <div class="bento">
-        <div class="bento-card">
-          <div class="bento-ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M12 7v1"/></svg>
-          </div>
-          <h3>精準閉環控速</h3>
-          <p>預設 0–11,000 RPM 安全鎖保護新手，支援解鎖高轉模式並以 ±500 RPM 內穩定鎖速發射。</p>
-        </div>
-        <div class="bento-card">
-          <div class="bento-ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3>雙模式一鍵發射</h3>
-          <p>內置 <b>321 GO SHOOT</b> 原聲倒數同步模式，以及約 1 秒直衝到標即射 <b>QUICK SHOOT</b>。</p>
-        </div>
-        <div class="bento-card">
-          <div class="bento-ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>甩爪自動停機保護</h3>
-          <p>實時偵測陀螺飛脫負載驟降，約 0.1 秒內自動切斷油門自然空轉，減少高速空轉風險。</p>
-        </div>
-        <div class="bento-card">
-          <div class="bento-ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-          </div>
-          <h3>手機網頁直接操控</h3>
-          <p>免裝 App，連上熱點即自動彈出儀表板，即時顯示轉速、電調 MOS 溫度、PD 電壓並支援 OTA 更新。</p>
-        </div>
-      </div>
-    </section>
 
-    <!-- Order Section -->
-    <section id="order">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">PRE-ORDER BUILDER</div>
-          <h2 class="sec-title">選擇購買項目</h2>
-          <p class="sec-desc">可自由分開或一併選購「本體」與「支架」，右側即時計算總金額並生成落訂訊息。</p>
+      <!-- Step 1: 類型 -->
+      <div class="cfg-sec">
+        <div class="cfg-hd">
+          <h2>1. 選擇類型（Type）</h2>
+          <span>點擊卡片切換配置</span>
+        </div>
+        <div class="type-grid" id="typeGrid"></div>
+      </div>
+
+      <!-- Step 2: 數量 & 費用摘要 -->
+      <div class="cfg-sec">
+        <div class="cfg-hd">
+          <h2>2. 選擇數量（Quantity）</h2>
+          <span id="depositRuleHint">本體／套裝每件落訂 HK$100</span>
+        </div>
+        <div class="qty-bar">
+          <div class="stepper">
+            <button type="button" class="step-btn" id="qtyDec" onclick="changeQty(-1)">−</button>
+            <span class="step-val" id="qtyVal">1</span>
+            <button type="button" class="step-btn" id="qtyInc" onclick="changeQty(1)">+</button>
+          </div>
+          <div class="pay-breakdown">
+            <div>總額：<b id="sumTotal">HK$300</b></div>
+            <div><span id="dueLabel">現付訂金</span>：<b class="accent" id="sumDue">HK$100</b></div>
+            <div id="balWrap">尾數：<b id="sumBal">HK$200</b></div>
+          </div>
         </div>
       </div>
 
-      <!-- Quick Presets -->
-      <div class="preset-bar" role="group" aria-label="快捷組合">
-        <button type="button" class="preset-btn" id="preBundle" onclick="applyPreset(1, 1)">推薦套裝：本體 + 支架 (HK$300)</button>
-        <button type="button" class="preset-btn" id="preMain" onclick="applyPreset(1, 0)">單買本體 (HK$250)</button>
-        <button type="button" class="preset-btn" id="preStand" onclick="applyPreset(0, 1)">單買支架 (HK$50)</button>
-      </div>
+      <!-- Step 3: 訂單及收件資料 -->
+      <div class="cfg-sec">
+        <div class="cfg-hd">
+          <h2>3. 填寫落訂及收件資料</h2>
+          <span>* 為必填項目（資料只存於私人訂單表）</span>
+        </div>
 
-      <div class="order-grid">
-        <!-- Left: Product Cards -->
-        <div class="products-col" id="productList"></div>
-
-        <!-- Right: Order Summary & Form -->
-        <aside class="checkout-card">
-          <div class="ck-title">
-            <span>落訂明細</span>
-            <span class="ck-badge" id="itemCountBadge">已選 2 件</span>
-          </div>
-
-          <div class="summary-list" id="summaryList"></div>
-          <div class="sum-total">
-            <span>預計總金額</span>
-            <strong id="grandTotal">HK$300</strong>
-          </div>
-
-          <div class="form-grp form-2col">
-            <div>
-              <label class="form-lbl" for="buyerName">稱呼 / 姓名<em>*</em></label>
-              <input class="inp" id="buyerName" type="text" placeholder="例如：阿明 / Chris" oninput="renderOrder()">
+        <form id="orderForm" onsubmit="event.preventDefault(); submitOrder();">
+          <div class="form-grid">
+            <div class="fld full">
+              <label class="fld-lbl" for="fType">已選類型<em>*</em></label>
+              <input class="inp" id="fType" type="text" readonly>
             </div>
-            <div>
-              <label class="form-lbl" for="buyerContact">聯絡電話 / TG / IG<em>*</em></label>
-              <input class="inp" id="buyerContact" type="text" placeholder="例如：9123 4567" oninput="renderOrder()">
-            </div>
-          </div>
 
-          <div class="form-grp form-2col">
-            <div>
-              <label class="form-lbl" for="deliveryMethod">交收方式</label>
-              <select class="sel" id="deliveryMethod" onchange="renderOrder()">
-                <option value="面交（港鐵沿線／待約）">面交（港鐵沿線／待約）</option>
-                <option value="順豐到付（順豐站／智能櫃）">順豐到付（順豐站／智能櫃）</option>
-              </select>
+            <div class="fld">
+              <label class="fld-lbl" for="fEmail">電郵地址<em>*</em></label>
+              <input class="inp" id="fEmail" type="email" required placeholder="example@gmail.com" autocomplete="email">
+              <span class="fld-hint">賣家確認訂單後會自動寄出「訂單已確認」Email</span>
             </div>
-            <div>
-              <label class="form-lbl" for="payMethod">預計付款方式</label>
-              <select class="sel" id="payMethod" onchange="renderOrder()">
-                <option value="PayMe">PayMe</option>
-                <option value="轉數快 (FPS)">轉數快 (FPS)</option>
-                <option value="面交現金 / 現場過數">面交現金 / 現場過數</option>
-              </select>
+
+            <div class="fld">
+              <label class="fld-lbl" for="fWhatsapp">WhatsApp 聯絡電話號碼<em>*</em></label>
+              <input class="inp" id="fWhatsapp" type="tel" required placeholder="例如：9123 4567" autocomplete="tel">
+              <span class="fld-hint">用於核對過數及日後查詢訂單狀態</span>
+            </div>
+
+            <div class="fld">
+              <label class="fld-lbl" for="fRecName">收件人姓名<em>*</em></label>
+              <input class="inp" id="fRecName" type="text" required placeholder="收件人姓名">
+            </div>
+
+            <div class="fld">
+              <label class="fld-lbl" for="fRecPhone">
+                <span>收件人電話號碼<em>*</em></span>
+                <button type="button" class="same-btn" onclick="copyWaToRecPhone()">同 WhatsApp 電話</button>
+              </label>
+              <input class="inp" id="fRecPhone" type="tel" required placeholder="例如：9123 4567">
+            </div>
+
+            <div class="fld full">
+              <label class="fld-lbl" for="fAddress">收件地址<em>*</em></label>
+              <textarea class="txt" id="fAddress" required placeholder="請填寫完整收件地址；如順豐網點只需提供地址最後（）內代碼即可（例如：H852M01P）"></textarea>
+              <span class="fld-hint"><b>提示：</b>如使用順豐站／順豐智能櫃，只需提供地址最後 <b>（）</b> 內代碼即可。</span>
+            </div>
+
+            <div class="fld full">
+              <label class="fld-lbl" for="fNote">備註（可留空）</label>
+              <input class="inp" id="fNote" type="text" placeholder="例如：特別要求、顏色偏好或查詢">
             </div>
           </div>
 
-          <div class="form-grp">
-            <label class="form-lbl" for="buyerNote">備註（可留空）</label>
-            <textarea class="txt" id="buyerNote" placeholder="例如：方便交收地鐵站、順豐點碼、左右迴旋需求或其他查詢..." oninput="renderOrder()"></textarea>
-          </div>
-
-          <label class="chk-row">
-            <input type="checkbox" id="agreeChk" onchange="renderOrder()">
-            <span>我明白此為人手製作預訂產品，落訂後將由 <b>l.ctak</b> 聯絡確認排單、付款及交收詳情（並明白高轉速使用須注意安全）。</span>
+          <label class="agree-row">
+            <input type="checkbox" id="fAgree">
+            <span>我確認以上資料正確，並明白提交後須透過 WhatsApp 向 <b>l.ctak</b> 支付 <b id="agreePayTxt">訂金 HK$100</b>；待賣家於系統手動確認收款後，訂單方正式成立（同時已了解安全轉速鎖及高轉使用風險）。</span>
           </label>
 
-          <div class="preview-box" id="msgPreview" aria-label="訂單訊息預覽"></div>
+          <div class="form-err" id="formErr"></div>
 
-          <div class="ck-actions">
-            <button type="button" class="btn btn-primary" id="btnWhatsapp" onclick="submitWhatsApp()">
-              經 WhatsApp 發送落訂（推薦）
+          <div class="inline-actions">
+            <button type="submit" class="btn-rz" id="btnSubmitMain" style="flex:1">
+              提交訂單並 WHATSAPP 落訂
             </button>
-            <div class="ck-sub-row">
-              <button type="button" class="btn btn-tg" id="btnTelegram" onclick="submitTelegram()">
-                經 Telegram 落訂
-              </button>
-              <button type="button" class="btn btn-secondary" id="btnCopy" onclick="copyOrderText()">
-                複製訂單文字
-              </button>
-            </div>
+            <button type="button" class="btn-rz-out" onclick="openSpecsModal()">配置詳情</button>
           </div>
-          <div class="ck-err" id="formErr"></div>
-        </aside>
+        </form>
       </div>
     </section>
-
-    <!-- FAQ / Pre-order Info -->
-    <section id="faq">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">FAQ & NOTES (DRAFT)</div>
-          <h2 class="sec-title">預訂須知與常見問題</h2>
-          <p class="sec-desc">以下為初稿預留內容，日後會按實際供貨與細節更新。</p>
-        </div>
-      </div>
-      <div class="faq-list">
-        <details class="faq" open>
-          <summary>需要自備咩電源供電？</summary>
-          <p>XLauncher 支援 <b>USB-C PD 12V 或 15V</b> 供電（建議使用支援 12V/15V 輸出嘅 PD 充電寶／火牛及 C-to-C 線）。儀表板內置 12V / 15V 自適應電壓錶，插電即用。</p>
-        </details>
-        <details class="faq">
-          <summary>「本體」同「支架」有咩分別？需要一齊買嗎？</summary>
-          <p><b>本體（HK$250）</b>已包含完整電子發射器主機，插上 PD 電源即可獨立使用；<b>支架（HK$50）</b>為專用配套固定／擺放支架，可按個人習慣單買或連本體一齊選購。</p>
-        </details>
-        <details class="faq">
-          <summary>預計製作時間同付款流程係點？</summary>
-          <p>（Draft 預留位）提交訂單訊息後，我們會於 WhatsApp / Telegram 確認排單批次、預計交貨日期以及 PayMe / FPS 落訂資料。</p>
-        </details>
-        <details class="faq">
-          <summary>安全轉速鎖與使用注意事項</summary>
-          <p>出廠預設 <b>0 – 11,000 RPM 安全上限</b>，適合一般練習與學生使用。如需解鎖更高轉速，須於網頁介面確認安全免責聲明；同時強烈不建議於高轉速使用明顯偏重心陀螺。</p>
-        </details>
-      </div>
-    </section>
-
-    <footer>
-      <div>© 2026 <b>XLauncher · By l.ctak</b> — Draft Pre-Order Page</div>
-      <div class="foot-links">
-        <a href="https://wa.me/85252480658" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://t.me/geobeybladeX" target="_blank" rel="noopener">Telegram @GeoBeybladeX</a>
-        <a href="https://geoffrey008.github.io/DIYBeybladeXTachometerbyLCTAK/" target="_blank" rel="noopener">DIY 轉速器專頁</a>
-      </div>
-    </footer>
   </main>
 
-  <div class="toast" id="toast">已複製訂單內容</div>
+  <!-- Below-the-Fold Razer Editorial Features -->
+  <section class="rz-section" id="highlights">
+    <h2 class="rz-sec-title">ENGINEERED FOR PRECISION LAUNCH</h2>
+    <div class="feat-cards">
+      <article class="feat-card">
+        <div class="feat-top">
+          <div class="feat-kicker">CLOSED-LOOP RPM</div>
+          <h3>精準控速＋商業安全鎖</h3>
+        </div>
+        <div class="feat-body">
+          出廠預設 0–11,000 RPM 安全鎖保護新手與學生，支援解鎖高轉模式至 20,000 RPM，並透過雙向 DShot300 即時鎖定目標轉速（±500 RPM）。
+        </div>
+      </article>
+      <article class="feat-card">
+        <div class="feat-top">
+          <div class="feat-kicker">DUAL LAUNCH MODES</div>
+          <h3>321 倒數 ／ 1 秒直衝</h3>
+        </div>
+        <div class="feat-body">
+          內置 <b>321 GO SHOOT</b> 原聲倒數同步拉轉，以及直衝一到即射 <b>QUICK SHOOT</b>（約 1 秒完成加速射出），練習同實戰隨時切換。
+        </div>
+      </article>
+      <article class="feat-card">
+        <div class="feat-top">
+          <div class="feat-kicker">SLIP STOP PROTECTION</div>
+          <h3>0.1 秒甩爪自動停機</h3>
+        </div>
+        <div class="feat-body">
+          50 Hz 免感應器負載驟降偵測，陀螺一飛脫即時切斷油門自然空轉，儀表顯示 SLIP STOP 並停止倒數音軌，大幅降低空轉風險。
+        </div>
+      </article>
+      <article class="feat-card">
+        <div class="feat-top">
+          <div class="feat-kicker">WI-FI TELEMETRY</div>
+          <h3>手機網頁直控＋OTA</h3>
+        </div>
+        <div class="feat-body">
+          連上熱點自動彈出深色三環儀表板，即時顯示轉速、電調 MOS 溫度針及 12V / 15V 自適應 PD 電壓針，並支援無線 OTA 更新與 AM32 調參。
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Razer Pure-Black Ruled Tech Specs Table -->
+  <section class="rz-section" id="tech-specs">
+    <h2 class="rz-sec-title">TECH SPECS · 產品規格與訂購須知</h2>
+    <table class="spec-table">
+      <tbody>
+        <tr>
+          <th>選購類型與價格</th>
+          <td>
+            <b>本體</b>：HK$250（預訂先付訂金 HK$100，尾數 HK$150）<br>
+            <b>支架</b>：HK$50（單買直接全數付 HK$50）<br>
+            <b>本體 + 支架</b>：HK$300（預訂先付訂金 HK$100，尾數 HK$200）
+          </td>
+        </tr>
+        <tr>
+          <th>核心硬體</th>
+          <td>Seeed Studio XIAO ESP32-S3 主控 ＋ AM32 無刷電調 ＋ 1806 1800KV 14極無刷馬達</td>
+        </tr>
+        <tr>
+          <th>電源需求</th>
+          <td>USB-C PD 12V 或 15V（需自備支援 PD 12V/15V 輸出之充電寶或火牛及 C-to-C 線）</td>
+        </tr>
+        <tr>
+          <th>控制與遙測</th>
+          <td>雙向 DShot300 ＋ AM32 EDT（實時轉速 RPM / 電調溫度 °C / PD 電壓 V），支援 Captive Portal 手機免 App 操作與無線 OTA 更新</td>
+        </tr>
+        <tr>
+          <th>收件與順豐網點</th>
+          <td>下單時請填寫收件人姓名、電話及地址；<b>如使用順豐站或順豐智能櫃，只需提供地址最後（）內代碼即可</b>。</td>
+        </tr>
+        <tr>
+          <th>落訂與確認流程</th>
+          <td>提交訂單後請按按鈕透過 WhatsApp (<a href="http://wa.me/85252480658" target="_blank" rel="noopener">wa.me/85252480658</a>) 聯絡並繳付訂金（本體／套裝 HK$100；單買支架 HK$50）。賣家於系統手動確認收款後，將自動發送「訂單已確認」電郵至你的電郵地址。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Razer-Style Footer -->
+  <footer>
+    <div class="foot-inner">
+      <div>© 2026 <b>XLauncher · By l.ctak</b> — Draft Pre-Order System</div>
+      <div class="foot-links">
+        <a href="http://wa.me/85252480658" target="_blank" rel="noopener">WhatsApp (852 5248 0658)</a>
+        <a href="https://t.me/geobeybladeX" target="_blank" rel="noopener">Telegram @GeoBeybladeX</a>
+        <a href="https://geoffrey008.github.io/DIYBeybladeXTachometerbyLCTAK/" target="_blank" rel="noopener">DIY 轉速器專頁</a>
+        <a href="admin.html">賣家訂單後台</a>
+      </div>
+      <div class="foot-motto">FOR BLADERS. BY L.CTAK.</div>
+    </div>
+  </footer>
+
+  <!-- Persistent Razer Bottom Sticky Purchase Bar -->
+  <div class="sticky-buy">
+    <div class="sticky-buy-inner">
+      <div class="sb-left">
+        <div class="sb-col">
+          <span>已選配置</span>
+          <b id="sbType">本體+支架 × 1</b>
+        </div>
+        <div class="sb-col">
+          <span>WhatsApp 落訂確認</span>
+          <b>wa.me/85252480658</b>
+        </div>
+      </div>
+      <div class="sb-right">
+        <div class="sb-price-blk">
+          <div class="sb-due"><span id="sbDueLbl">落訂</span><b id="sbDueVal">HK$100</b></div>
+          <div class="sb-total" id="sbTotalSub">總額 HK$300 · 尾數 HK$200</div>
+        </div>
+        <button type="button" class="btn-rz" id="btnSubmitBar" onclick="triggerFormSubmit()">
+          提交並 WHATSAPP 落訂
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1: Chosen Specs (Razer Style) -->
+  <div class="modal-bg" id="specsModal" onclick="if(event.target===this)closeModal('specsModal')">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal('specsModal')">×</button>
+      <h3 class="modal-title">CHOSEN SPECS · 已選配置</h3>
+      <table class="spec-table" style="margin-top:8px">
+        <tbody id="chosenSpecsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal 2: Order Submitted & WhatsApp Handoff -->
+  <div class="modal-bg" id="confirmModal" onclick="if(event.target===this)closeModal('confirmModal')">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal('confirmModal')">×</button>
+      <h3 class="modal-title" style="color:var(--green)">訂單已建立 · 請 WHATSAPP 落訂</h3>
+      <p style="margin:0;font-size:13px;color:#ccc" id="confirmSubTxt">
+        你的訂單已寫入系統，請立即按下方按鈕經 WhatsApp 傳送訂單編號及過數落訂，待賣家確認後系統會自動寄送「訂單已確認」電郵。
+      </p>
+      <div class="oid-box">
+        <span>訂單編號 Order ID</span>
+        <strong id="modalOrderId">XL-2026-0001</strong>
+      </div>
+      <div class="msg-pre" id="modalWaPreview"></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a id="modalWaLink" href="http://wa.me/85252480658" target="_blank" rel="noopener" class="btn-rz" style="text-decoration:none">
+          立即打開 WHATSAPP 落訂（852 5248 0658）
+        </a>
+        <button type="button" class="btn-rz-out" onclick="copyLastOrder()">複製訂單訊息</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Buyer Order Lookup -->
+  <div class="modal-bg" id="lookupModal" onclick="if(event.target===this)closeModal('lookupModal')">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal('lookupModal')">×</button>
+      <h3 class="modal-title">查詢訂單狀態</h3>
+      <p style="margin:0 0 14px;font-size:13px;color:#aaa">輸入下單時取得嘅訂單編號及 WhatsApp 電話最後 4 位數字即可查看確認進度。</p>
+      <div class="form-grid">
+        <div class="fld">
+          <label class="fld-lbl" for="lkOid">訂單編號</label>
+          <input class="inp" id="lkOid" type="text" placeholder="例如：XL-2026-0001">
+        </div>
+        <div class="fld">
+          <label class="fld-lbl" for="lkLast4">電話最後 4 位</label>
+          <input class="inp" id="lkLast4" type="tel" maxlength="4" placeholder="例如：4567">
+        </div>
+      </div>
+      <button type="button" class="btn-rz" style="width:100%;margin-top:12px" id="btnLookup" onclick="runLookup()">查詢進度</button>
+      <div id="lookupRes" style="margin-top:14px;font-size:13px;color:#ccc"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製</div>
 
   <script>
     // =========================================================================
-    // SITE_CONFIG — 日後要改價錢、加商品款式、補相片網址，直接改呢個區塊即可！
+    // SITE_CONFIG — 貼入 Google Apps Script Web App URL 即自動啟用完整訂單系統！
     // =========================================================================
     const SITE_CONFIG = {
-      brand: 'XLauncher · By l.ctak',
+      appsScriptUrl: '', // 填入部署後嘅 https://script.google.com/macros/s/.../exec
+      whatsappNumber: '85252480658',
       currency: 'HK$',
-      whatsappNumber: '85252480658',      // 國際區號 + 電話，無空格
-      telegramUrl: 'https://t.me/geobeybladeX',
-      heroImage: '',                      // 填入相片網址（例如 'images/hero.jpg'）即可自動取代預留框
-      products: [
+      types: [
         {
           id: 'main',
-          name: 'XLauncher 發射器本體',
-          tag: '核心主機',
-          tagClass: '',
+          label: '本體 (HK$250)',
+          shortName: '本體',
           price: 250,
-          defaultQty: 1,
-          maxQty: 10,
-          image: '',                      // 日後填入 'images/main.jpg'
-          imageHint: '本體相片預留位',
-          desc: '完整組裝測試好嘅無刷電動發射器本體，燒錄最新韌體及預設好 AM32 電調參數，插上 USB-C PD 電源即連手機發射。',
-          bullets: [
-            'Seeed ESP32-S3 + AM32 無刷電調',
-            '1806 1800KV 14極無刷馬達',
-            '雙向 DShot300 即時轉速 / 溫度 / 電壓',
-            '321 倒數同步 + QUICK SHOOT + 甩爪保護'
-          ]
+          depositPerUnit: 100,
+          fullPayOnly: false,
+          badge: '',
+          desc: '發射器完整主機（ESP32-S3 + AM32 + 1806 無刷）'
         },
         {
           id: 'stand',
-          name: 'XLauncher 專用支架',
-          tag: '選購配件',
-          tagClass: 'acc',
+          label: '支架 (HK$50)',
+          shortName: '支架',
           price: 50,
-          defaultQty: 1,
-          maxQty: 10,
-          image: '',                      // 日後填入 'images/stand.jpg'
-          imageHint: '支架相片預留位',
-          desc: '專為 XLauncher 機身度身訂造嘅固定／擺放支架，方便對準發射角度及穩固放置於對戰盤旁使用。',
-          bullets: [
-            '專款貼合 XLauncher 本體',
-            '穩固支撐、操作更順手',
-            '可單獨加購或配本體成套購買'
-          ]
+          depositPerUnit: 50,
+          fullPayOnly: true,
+          badge: '直接全付',
+          desc: 'XLauncher 專用固定／擺放支架'
+        },
+        {
+          id: 'bundle',
+          label: '本體+支架 (HK$300)',
+          shortName: '本體+支架',
+          price: 300,
+          depositPerUnit: 100,
+          fullPayOnly: false,
+          badge: '推薦',
+          desc: '發射器本體 ＋ 專用支架完整套裝'
+        }
+      ],
+      slides: [
+        {
+          tag: 'HERO 實物相預留位',
+          thumb: '主圖',
+          image: '', // 日後填入 'images/hero.jpg'
+          title: 'XLAUNCHER PRO',
+          rpm: '11,000',
+          note: '日後放入實物相片（images/hero.jpg）會自動顯示 Razer 風格黑底特寫'
+        },
+        {
+          tag: '本體相片預留位',
+          thumb: '本體',
+          image: '', // 日後填入 'images/main.jpg'
+          title: 'MAIN UNIT · HK$250',
+          rpm: '1800KV',
+          note: 'Seeed ESP32-S3 + AM32 電調 + 1806 無刷馬達本體特寫位'
+        },
+        {
+          tag: '支架相片預留位',
+          thumb: '支架',
+          image: '', // 日後填入 'images/stand.jpg'
+          title: 'CUSTOM STAND · HK$50',
+          rpm: 'MOUNT',
+          note: '專用固定／擺放支架實物相片預留位'
+        },
+        {
+          tag: '手機介面預留位',
+          thumb: '介面',
+          image: '', // 日後填入 'images/ui.jpg'
+          title: 'WI-FI TELEMETRY UI',
+          rpm: 'DSHOT300',
+          note: '即時 RPM、電調 MOS 溫度、12V/15V 自適應電壓三環儀表預留位'
         }
       ]
     };
 
-    // Quantity state keyed by product id
-    const qtyMap = {};
-    SITE_CONFIG.products.forEach(p => { qtyMap[p.id] = p.defaultQty; });
+    let selectedTypeId = 'bundle';
+    let qty = 1;
+    let slideIdx = 0;
+    let lastWaText = '';
 
-    function fmtMoney(n) {
+    function fmtHKD(n) {
       return SITE_CONFIG.currency + Number(n).toLocaleString();
     }
 
-    function initHeroImage() {
-      if (SITE_CONFIG.heroImage) {
-        const slot = document.getElementById('heroPhotoSlot');
-        slot.innerHTML = `<img src="${SITE_CONFIG.heroImage}" alt="XLauncher 實物相片">`;
-      }
-      const pMain = SITE_CONFIG.products.find(p => p.id === 'main');
-      const pStand = SITE_CONFIG.products.find(p => p.id === 'stand');
-      if (pMain) document.getElementById('heroMainPrice').textContent = fmtMoney(pMain.price);
-      if (pStand) document.getElementById('heroStandPrice').textContent = fmtMoney(pStand.price);
+    function getSelectedType() {
+      return SITE_CONFIG.types.find(t => t.id === selectedTypeId) || SITE_CONFIG.types[0];
     }
 
-    function renderProducts() {
-      const host = document.getElementById('productList');
-      host.innerHTML = '';
-      SITE_CONFIG.products.forEach(p => {
-        const q = qtyMap[p.id] || 0;
-        const sub = q * p.price;
-        const card = document.createElement('div');
-        card.className = 'prod-card' + (q > 0 ? ' selected' : '');
-        const thumbHtml = p.image
-          ? `<img src="${p.image}" alt="${p.name}">`
-          : `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="opacity:.55;margin-bottom:5px"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>${p.imageHint}</span>`;
-        const bulletsHtml = p.bullets.map(b => `<li>${b}</li>`).join('');
+    function calcPricing() {
+      const t = getSelectedType();
+      const total = t.price * qty;
+      const dueNow = t.fullPayOnly ? total : (t.depositPerUnit * qty);
+      const balance = Math.max(0, total - dueNow);
+      return { type: t, qty, total, dueNow, balance };
+    }
+
+    /* ===== Gallery Renderer ===== */
+    function renderGallery() {
+      const rail = document.getElementById('thumbRail');
+      const inds = document.getElementById('stageInds');
+      rail.innerHTML = '';
+      inds.innerHTML = '';
+      SITE_CONFIG.slides.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'thumb-item' + (i === slideIdx ? ' active' : '');
+        b.innerHTML = s.image ? `<img src="${s.image}" alt="${s.thumb}">` : `<span>${s.thumb}</span>`;
+        b.onclick = () => { slideIdx = i; renderGallery(); };
+        rail.appendChild(b);
+
+        const ind = document.createElement('button');
+        ind.type = 'button';
+        ind.className = 'ind-bar' + (i === slideIdx ? ' active' : '');
+        ind.onclick = () => { slideIdx = i; renderGallery(); };
+        inds.appendChild(ind);
+      });
+
+      const cur = SITE_CONFIG.slides[slideIdx];
+      document.getElementById('stageTag').textContent = cur.tag;
+      const vis = document.getElementById('stageVisual');
+      if (cur.image) {
+        vis.innerHTML = `<img src="${cur.image}" alt="${cur.title}">`;
+      } else {
+        vis.innerHTML = `
+          <svg width="164" height="106" viewBox="0 0 260 176" fill="none" aria-hidden="true">
+            <path d="M 32.57 157.46 A 104 104 0 1 1 227.43 157.46" stroke="rgba(255,255,255,0.14)" stroke-width="4" stroke-dasharray="2.5 5.2"/>
+            <path d="M 41.67 154.15 A 94 94 0 1 1 218.33 154.15" stroke="rgba(255,255,255,0.08)" stroke-width="9" stroke-linecap="round"/>
+            <path id="heroArc" d="M 41.67 154.15 A 94 94 0 1 1 218.33 154.15" stroke="#44d62c" stroke-width="9" stroke-linecap="round" stroke-dasharray="360.9" stroke-dashoffset="${slideIdx === 0 ? 158 : 95}"/>
+          </svg>
+          <div class="stage-rpm" id="stageRpm">${cur.rpm}</div>
+          <div class="stage-cap">${cur.title}</div>
+          <div class="stage-note">${cur.note}</div>
+        `;
+      }
+    }
+
+    function stepSlide(delta) {
+      const n = SITE_CONFIG.slides.length;
+      slideIdx = (slideIdx + delta + n) % n;
+      renderGallery();
+    }
+
+    /* ===== Variant Type Cards & Pricing ===== */
+    function renderTypes() {
+      const grid = document.getElementById('typeGrid');
+      grid.innerHTML = '';
+      SITE_CONFIG.types.forEach(t => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'type-card' + (t.id === selectedTypeId ? ' selected' : '');
+        const depTxt = t.fullPayOnly
+          ? `直接全付 ${fmtHKD(t.price)}`
+          : `落訂 ${fmtHKD(t.depositPerUnit)} · 尾數 ${fmtHKD(t.price - t.depositPerUnit)}`;
         card.innerHTML = `
-          <div class="prod-top">
-            <div class="prod-thumb">${thumbHtml}</div>
-            <div>
-              <span class="prod-tag ${p.tagClass}">${p.tag}</span>
-              <div class="prod-head-row">
-                <h3 class="prod-title">${p.name}</h3>
-                <span class="prod-price">${fmtMoney(p.price)}</span>
-              </div>
-              <p class="prod-desc">${p.desc}</p>
-              <ul class="prod-bullets">${bulletsHtml}</ul>
-            </div>
+          ${t.badge ? `<span class="type-badge">${t.badge}</span>` : ''}
+          <div>
+            <div class="type-name">${t.shortName}</div>
+            <div class="type-price">${fmtHKD(t.price)}</div>
           </div>
-          <div class="prod-foot">
-            <div class="sub-read">小計：<b>${fmtMoney(sub)}</b></div>
-            <div class="stepper" aria-label="${p.name} 數量">
-              <button type="button" class="step-btn" onclick="changeQty('${p.id}', -1)" ${q <= 0 ? 'disabled' : ''}>−</button>
-              <span class="step-val">${q}</span>
-              <button type="button" class="step-btn" onclick="changeQty('${p.id}', 1)" ${q >= p.maxQty ? 'disabled' : ''}>+</button>
-            </div>
+          <div>
+            <div class="type-dep">${depTxt}</div>
+            <div class="type-sub">${t.desc}</div>
           </div>
         `;
-        host.appendChild(card);
+        card.onclick = () => {
+          selectedTypeId = t.id;
+          // Auto-jump preview slide to match selection when images/placeholders exist
+          if (t.id === 'main') slideIdx = 1;
+          else if (t.id === 'stand') slideIdx = 2;
+          else slideIdx = 0;
+          renderGallery();
+          renderTypes();
+          renderPricing();
+        };
+        grid.appendChild(card);
       });
     }
 
-    function changeQty(id, delta) {
-      const prod = SITE_CONFIG.products.find(p => p.id === id);
-      if (!prod) return;
-      qtyMap[id] = Math.max(0, Math.min(prod.maxQty, (qtyMap[id] || 0) + delta));
-      renderProducts();
-      renderOrder();
+    function changeQty(delta) {
+      qty = Math.max(1, Math.min(10, qty + delta));
+      renderPricing();
     }
 
-    function applyPreset(mainQty, standQty) {
-      qtyMap.main = mainQty;
-      qtyMap.stand = standQty;
-      renderProducts();
-      renderOrder();
-    }
+    function renderPricing() {
+      const p = calcPricing();
+      document.getElementById('qtyVal').textContent = p.qty;
+      document.getElementById('qtyDec').disabled = p.qty <= 1;
+      document.getElementById('qtyInc').disabled = p.qty >= 10;
 
-    function updatePresetHighlight() {
-      const m = qtyMap.main || 0, s = qtyMap.stand || 0;
-      document.getElementById('preBundle').classList.toggle('active', m === 1 && s === 1);
-      document.getElementById('preMain').classList.toggle('active', m === 1 && s === 0);
-      document.getElementById('preStand').classList.toggle('active', m === 0 && s === 1);
-    }
+      document.getElementById('fType').value = `${p.type.label} × ${p.qty}`;
+      document.getElementById('sumTotal').textContent = fmtHKD(p.total);
+      document.getElementById('sumDue').textContent = fmtHKD(p.dueNow);
+      document.getElementById('sumBal').textContent = fmtHKD(p.balance);
 
-    function buildOrderSummaryText() {
-      const lines = ['【XLauncher 預訂訂單】'];
-      let total = 0;
-      let totalCount = 0;
-      SITE_CONFIG.products.forEach(p => {
-        const q = qtyMap[p.id] || 0;
-        if (q > 0) {
-          const sub = q * p.price;
-          total += sub;
-          totalCount += q;
-          lines.push(`• ${p.name} × ${q} = ${fmtMoney(sub)}`);
-        }
-      });
-      if (totalCount === 0) {
-        lines.push('（尚未選擇商品）');
+      const isFull = p.type.fullPayOnly;
+      document.getElementById('depositRuleHint').textContent = isFull
+        ? '單買支架直接全數付款（HK$50 / 件）'
+        : '本體／套裝每件先付訂金 HK$100，交收／出貨前付尾數';
+      document.getElementById('dueLabel').textContent = isFull ? '現付全數' : '現付訂金';
+      document.getElementById('balWrap').style.display = isFull ? 'none' : 'block';
+      document.getElementById('agreePayTxt').textContent = isFull
+        ? `全數 ${fmtHKD(p.dueNow)}`
+        : `訂金 ${fmtHKD(p.dueNow)}`;
+
+      // Sticky bottom bar
+      document.getElementById('sbType').textContent = `${p.type.shortName} × ${p.qty}`;
+      document.getElementById('sbDueLbl').textContent = isFull ? '全數' : '落訂';
+      document.getElementById('sbDueVal').textContent = fmtHKD(p.dueNow);
+      document.getElementById('sbTotalSub').textContent = isFull
+        ? `單買支架直接全付 · 總額 ${fmtHKD(p.total)}`
+        : `總額 ${fmtHKD(p.total)} · 尾數 ${fmtHKD(p.balance)}`;
+
+      const badge = document.getElementById('backendBadge');
+      if (SITE_CONFIG.appsScriptUrl) {
+        badge.textContent = 'LIVE SHEET';
+        badge.style.color = '#44d62c';
+        badge.style.borderColor = '#44d62c';
+      } else {
+        badge.textContent = 'DRAFT PREVIEW';
+        badge.style.color = '#ffaa00';
+        badge.style.borderColor = '#ffaa00';
       }
-      lines.push(`——————————————`);
-      lines.push(`預計總計：${fmtMoney(total)}`);
-      const name = document.getElementById('buyerName').value.trim();
-      const contact = document.getElementById('buyerContact').value.trim();
-      const delivery = document.getElementById('deliveryMethod').value;
-      const pay = document.getElementById('payMethod').value;
-      const note = document.getElementById('buyerNote').value.trim();
-      lines.push(`稱呼：${name || '（未填寫）'}`);
-      lines.push(`聯絡方式：${contact || '（未填寫）'}`);
-      lines.push(`交收方式：${delivery}`);
-      lines.push(`付款方式：${pay}`);
-      if (note) lines.push(`備註：${note}`);
-      return { text: lines.join('\n'), total, totalCount, name, contact };
     }
 
-    function renderOrder() {
-      updatePresetHighlight();
-      const list = document.getElementById('summaryList');
-      let total = 0;
-      let count = 0;
-      const rows = [];
-      SITE_CONFIG.products.forEach(p => {
-        const q = qtyMap[p.id] || 0;
-        if (q > 0) {
-          const sub = q * p.price;
-          total += sub;
-          count += q;
-          rows.push(`<div class="sum-row"><span>${p.name} × ${q}</span><b>${fmtMoney(sub)}</b></div>`);
-        }
-      });
-      list.innerHTML = rows.length ? rows.join('') : '<div class="sum-empty">請先於左側選擇「本體」或「支架」數量</div>';
-      document.getElementById('grandTotal').textContent = fmtMoney(total);
-      document.getElementById('itemCountBadge').textContent = `已選 ${count} 件`;
-
-      const { text } = buildOrderSummaryText();
-      document.getElementById('msgPreview').textContent = text;
-      document.getElementById('formErr').textContent = '';
+    function copyWaToRecPhone() {
+      const wa = document.getElementById('fWhatsapp').value.trim();
+      if (!wa) { showToast('請先填寫 WhatsApp 電話號碼'); return; }
+      document.getElementById('fRecPhone').value = wa;
+      showToast('已填入收件人電話');
     }
 
-    function validateOrder() {
+    function triggerFormSubmit() {
+      document.getElementById('orderForm').requestSubmit
+        ? document.getElementById('orderForm').requestSubmit()
+        : submitOrder();
+    }
+
+    function buildWhatsAppMessage(orderId, payload) {
+      const isFull = payload.balance === 0;
+      const lines = [
+        '【XLauncher 預訂落訂通知】',
+        `訂單編號：${orderId}`,
+        `類型：${payload.typeLabel} × ${payload.qty}`,
+        `總金額：${fmtHKD(payload.total)}`,
+        isFull
+          ? `即時應付（全數）：${fmtHKD(payload.dueNow)}`
+          : `落訂金額：${fmtHKD(payload.dueNow)}（尾數 ${fmtHKD(payload.balance)}）`,
+        '——————————————',
+        `電郵地址：${payload.email}`,
+        `WhatsApp 聯絡電話：${payload.whatsapp}`,
+        `收件人姓名：${payload.recName}`,
+        `收件人電話：${payload.recPhone}`,
+        `收件地址／順豐代碼：${payload.address}`
+      ];
+      if (payload.note) lines.push(`備註：${payload.note}`);
+      lines.push('');
+      lines.push(isFull ? `你好！我已提交訂單 ${orderId}，準備過數 ${fmtHKD(payload.dueNow)}，請確認～` : `你好！我已提交訂單 ${orderId}，準備落訂 ${fmtHKD(payload.dueNow)}，請確認～`);
+      return lines.join('\n');
+    }
+
+    async function submitOrder() {
       const errEl = document.getElementById('formErr');
-      const { text, totalCount, name, contact } = buildOrderSummaryText();
-      if (totalCount === 0) {
-        errEl.textContent = '請最少選擇 1 件商品（本體或支架）';
-        return null;
-      }
-      if (!name) {
-        errEl.textContent = '請填寫你的稱呼 / 姓名';
-        document.getElementById('buyerName').focus();
-        return null;
-      }
-      if (!contact) {
-        errEl.textContent = '請填寫聯絡方式（電話 / Telegram / IG）';
-        document.getElementById('buyerContact').focus();
-        return null;
-      }
-      if (!document.getElementById('agreeChk').checked) {
-        errEl.textContent = '請先勾選確認預訂及安全須知';
-        return null;
-      }
       errEl.textContent = '';
-      return text;
-    }
 
-    let toastTimer = null;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
-    }
+      const email = document.getElementById('fEmail').value.trim();
+      const whatsapp = document.getElementById('fWhatsapp').value.trim();
+      const recName = document.getElementById('fRecName').value.trim();
+      const recPhone = document.getElementById('fRecPhone').value.trim();
+      const address = document.getElementById('fAddress').value.trim();
+      const note = document.getElementById('fNote').value.trim();
+      const agree = document.getElementById('fAgree').checked;
 
-    async function copyToClipboard(str) {
+      if (!email || !email.includes('@')) { errEl.textContent = '請輸入有效電郵地址'; document.getElementById('fEmail').focus(); return; }
+      if (!whatsapp || whatsapp.replace(/\D/g, '').length < 8) { errEl.textContent = '請輸入有效 WhatsApp 聯絡電話號碼'; document.getElementById('fWhatsapp').focus(); return; }
+      if (!recName) { errEl.textContent = '請輸入收件人姓名'; document.getElementById('fRecName').focus(); return; }
+      if (!recPhone || recPhone.replace(/\D/g, '').length < 8) { errEl.textContent = '請輸入有效收件人電話號碼'; document.getElementById('fRecPhone').focus(); return; }
+      if (!address) { errEl.textContent = '請輸入收件地址（或順豐網點括號代碼）'; document.getElementById('fAddress').focus(); return; }
+      if (!agree) { errEl.textContent = '請先勾選確認落訂流程與條款'; return; }
+
+      const p = calcPricing();
+      const payload = {
+        action: 'createOrder',
+        typeId: p.type.id,
+        typeLabel: p.type.label,
+        qty: p.qty,
+        total: p.total,
+        dueNow: p.dueNow,
+        balance: p.balance,
+        email, whatsapp, recName, recPhone, address, note
+      };
+
+      const btn1 = document.getElementById('btnSubmitMain');
+      const btn2 = document.getElementById('btnSubmitBar');
+      btn1.disabled = true; btn2.disabled = true;
+      btn1.textContent = '正在建立訂單...';
+      btn2.textContent = '處理中...';
+
+      let orderId = '';
+      let isLive = false;
+
       try {
-        await navigator.clipboard.writeText(str);
-        return true;
+        if (SITE_CONFIG.appsScriptUrl) {
+          const resp = await fetch(SITE_CONFIG.appsScriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json();
+          if (!data.ok || !data.orderId) {
+            throw new Error(data.err || '訂單寫入失敗，請重試');
+          }
+          orderId = data.orderId;
+          isLive = true;
+        } else {
+          // Draft preview fallback before Google Apps Script URL is connected
+          const rnd = String(Math.floor(1000 + Math.random() * 9000));
+          orderId = `DRAFT-${rnd}`;
+        }
+
+        lastWaText = buildWhatsAppMessage(orderId, payload);
+        const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lastWaText)}`;
+
+        document.getElementById('modalOrderId').textContent = orderId;
+        document.getElementById('modalWaPreview').textContent = lastWaText;
+        document.getElementById('modalWaLink').href = waUrl;
+        document.getElementById('confirmSubTxt').textContent = isLive
+          ? '你的訂單已成功寫入系統！請即刻按下方綠色按鈕透過 WhatsApp 過數落訂，待賣家手動確認收款後，系統將自動發送「訂單已確認」電郵。'
+          : '（草稿預覽模式：尚未接駁 Google Sheet 後端）你仍可立即透過下方按鈕發送完整訂單訊息至 WhatsApp。';
+
+        openModal('confirmModal');
+        window.open(waUrl, '_blank', 'noopener');
       } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = str;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch (_) {}
-        document.body.removeChild(ta);
-        return ok;
+        errEl.textContent = '提交失敗：' + e.message;
+      } finally {
+        btn1.disabled = false; btn2.disabled = false;
+        btn1.textContent = '提交訂單並 WHATSAPP 落訂';
+        btn2.textContent = '提交並 WHATSAPP 落訂';
       }
     }
 
-    function submitWhatsApp() {
-      const text = validateOrder();
-      if (!text) return;
-      const url = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank', 'noopener');
-      showToast('正在開啟 WhatsApp 傳送訂單...');
-    }
-
-    async function submitTelegram() {
-      const text = validateOrder();
-      if (!text) return;
-      await copyToClipboard(text);
-      showToast('已複製訂單內容，貼上給 @GeoBeybladeX 即可！');
-      window.open(SITE_CONFIG.telegramUrl, '_blank', 'noopener');
-    }
-
-    async function copyOrderText() {
-      const { text, totalCount } = buildOrderSummaryText();
-      if (totalCount === 0) {
-        document.getElementById('formErr').textContent = '請最少選擇 1 件商品再複製';
+    async function runLookup() {
+      const oid = document.getElementById('lkOid').value.trim().toUpperCase();
+      const last4 = document.getElementById('lkLast4').value.trim().replace(/\D/g, '');
+      const out = document.getElementById('lookupRes');
+      if (!oid || last4.length !== 4) {
+        out.innerHTML = '<span style="color:#ff6b6b">請輸入完整訂單編號及電話最後 4 位數字。</span>';
         return;
       }
-      const ok = await copyToClipboard(text);
-      showToast(ok ? '已複製訂單文字，可直接貼上發送！' : '複製失敗，請手動選取預覽框文字');
+      if (!SITE_CONFIG.appsScriptUrl) {
+        out.innerHTML = '<span style="color:#ffaa00">目前為草稿預覽模式，待接駁 Google Sheet 後端後即可即時查詢訂單狀態。</span>';
+        return;
+      }
+      out.innerHTML = '<span style="color:#aaa">查詢中...</span>';
+      try {
+        const resp = await fetch(SITE_CONFIG.appsScriptUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'lookupOrder', orderId: oid, last4 })
+        });
+        const d = await resp.json();
+        if (!d.ok) {
+          out.innerHTML = `<span style="color:#ff6b6b">${d.err || '查無此訂單或電話後 4 位不符'}</span>`;
+          return;
+        }
+        const o = d.order;
+        const okCls = (o.status === '已確認' || o.status === '製作中' || o.status === '已發貨' || o.status === '已完成') ? 'ok' : 'wait';
+        out.innerHTML = `
+          <div style="background:#0c0c0c;border:1px solid #333;border-radius:4px;padding:14px;line-height:1.7">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <b style="font-family:'JetBrains Mono',monospace;font-size:15px">${o.orderId}</b>
+              <span class="status-pill ${okCls}">${o.status}</span>
+            </div>
+            <div>項目：<b>${o.typeLabel} × ${o.qty}</b></div>
+            <div>總額：<b>${fmtHKD(o.total)}</b>（即時應付：${fmtHKD(o.dueNow)}｜尾數：${fmtHKD(o.balance)}）</div>
+            <div>下單時間：${o.createdAt}</div>
+            ${o.confirmedAt ? `<div>確認時間：<b style="color:#44d62c">${o.confirmedAt}</b></div>` : ''}
+            ${o.trackingNo ? `<div>順豐運單號：<b style="color:#44d62c">${o.trackingNo}</b></div>` : ''}
+          </div>
+        `;
+      } catch (e) {
+        out.innerHTML = `<span style="color:#ff6b6b">查詢失敗：${e.message}</span>`;
+      }
     }
 
-    // Subtle animated demo tachometer on hero placeholder
-    (function animateHeroGauge() {
-      const arc = document.getElementById('heroArc');
-      const num = document.getElementById('demoRpm');
-      if (!arc || !num) return;
-      const ARC_LEN = 360.9;
-      let phase = 0;
+    function openSpecsModal() {
+      const p = calcPricing();
+      document.getElementById('chosenSpecsBody').innerHTML = `
+        <tr><th>已選類型</th><td>${p.type.label} × ${p.qty}</td></tr>
+        <tr><th>總金額</th><td>${fmtHKD(p.total)}</td></tr>
+        <tr><th>即時應付</th><td><b style="color:#44d62c">${p.type.fullPayOnly ? '全數 ' : '訂金 '}${fmtHKD(p.dueNow)}</b>${p.balance > 0 ? `（尾數 ${fmtHKD(p.balance)}）` : ''}</td></tr>
+        <tr><th>主控與電調</th><td>Seeed Studio XIAO ESP32-S3 + AM32 無刷電調 + 1806 1800KV</td></tr>
+        <tr><th>供電規格</th><td>USB-C PD 12V / 15V（自適應電壓錶）</td></tr>
+        <tr><th>保護與功能</th><td>0–11,000 RPM 安全鎖 / 321 倒數同步 / ~1s QUICK SHOOT / SLIP STOP 甩爪停機 / OTA</td></tr>
+      `;
+      openModal('specsModal');
+    }
+
+    function openLookupModal() {
+      document.getElementById('lookupRes').innerHTML = '';
+      openModal('lookupModal');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    async function copyLastOrder() {
+      if (!lastWaText) return;
+      try { await navigator.clipboard.writeText(lastWaText); showToast('已複製完整訂單訊息'); }
+      catch (_) { showToast('請手動複製預覽框內文字'); }
+    }
+
+    let toastT = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // Subtle live RPM shimmer on Slide 0 placeholder
+    (function shimmer() {
+      let ph = 0;
       setInterval(() => {
-        if (SITE_CONFIG.heroImage) return;
-        phase = (phase + 0.04) % (Math.PI * 2);
-        const rpm = Math.round(10850 + Math.sin(phase) * 180);
-        const frac = Math.min(1, rpm / 20000);
-        arc.setAttribute('stroke-dashoffset', (ARC_LEN * (1 - frac)).toFixed(1));
+        if (slideIdx !== 0 || SITE_CONFIG.slides[0].image) return;
+        const arc = document.getElementById('heroArc');
+        const num = document.getElementById('stageRpm');
+        if (!arc || !num) return;
+        ph = (ph + 0.05) % (Math.PI * 2);
+        const rpm = Math.round(10900 + Math.sin(ph) * 160);
+        arc.setAttribute('stroke-dashoffset', (360.9 * (1 - rpm / 20000)).toFixed(1));
         num.textContent = rpm.toLocaleString();
       }, 120);
     })();
 
-    // Subtle mouse ambient glow (desktop only)
-    (function initGlow() {
-      const glow = document.getElementById('mouseGlow');
-      if (!glow || window.matchMedia('(pointer: coarse)').matches) return;
-      let tx = -500, ty = -500, cx = -500, cy = -500;
-      window.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-      function tick() {
-        cx += (tx - cx) * 0.08;
-        cy += (ty - cy) * 0.08;
-        glow.style.transform = `translate3d(${cx - 230}px, ${cy - 230}px, 0)`;
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    })();
-
-    initHeroImage();
-    renderProducts();
-    renderOrder();
+    renderGallery();
+    renderTypes();
+    renderPricing();
   </script>
 </body>
 </html>
